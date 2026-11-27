@@ -1,8 +1,11 @@
 @if (updateReady()) {
 <div class="pwa-update" role="status">
-    <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+    <span class="pwa-update__icon material-symbols-outlined" aria-hidden="true">autorenew</span>
     <p>Hay una versión nueva de LOV</p>
-    <button type="button" (click)="reload()">Actualizar</button>
+    <button type="button" class="pwa-update__reload" (click)="reload()">Actualizar</button>
+    <button type="button" class="pwa-update__close" (click)="updateReady.set(false)" aria-label="Cerrar aviso">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
 </div>
 }
 
