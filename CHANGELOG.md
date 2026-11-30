@@ -1,3 +1,11 @@
+## [1.86.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.1...v1.86.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* guide failed portability SIM validation to activation ([ec40305](https://github.com/innovaciones-co/lov-webpage/commit/ec4030559a1e5e48838488810fd54a786136a9a5))
+* **pwa:** the new-version notice is a white card at the bottom, with a close button ([3021fb6](https://github.com/innovaciones-co/lov-webpage/commit/3021fb641a66cccd4ba1419d72790414b6eee186))
+
 ## [1.86.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.0...v1.86.1) (2026-11-27)
 
 
