@@ -83,11 +83,13 @@
                 <li>El número LOV ingresado sea correcto.</li>
                 <li>Los últimos 5 dígitos del código de barras coincidan con los de tu SIM LOV.</li>
             </ul>
-            <p>Si el inconveniente persiste, te recomendamos comunicarte con nuestro equipo de soporte para recibir
-                asistencia adicional.</p>
+            <p>Para solicitar la portabilidad, tu SIM LOV debe estar activa. Si aún no la has activado,
+                ve a <strong>Activar SIM</strong> y completa el proceso. Después, regresa a Portabilidad
+                para traer tu número.</p>
         </div>
     </div>
     <div class="modal-actions">
-        <button type="button" class="btn" (click)="onContinueModal()">Regresar</button>
+        <button type="button" class="btn btn-secondary" (click)="onContinueModal()">Revisar mis datos</button>
+        <a class="btn" routerLink="/activar-sim" (click)="onCancelModal()">Activar mi SIM</a>
     </div>
 </app-modal>

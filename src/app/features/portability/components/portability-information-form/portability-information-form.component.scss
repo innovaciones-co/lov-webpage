@@ -7,6 +7,14 @@ $navy: #052B6C;
 $red: #FF0000;
 $gray: #757A8C;
 
+.modal-actions {
+    flex-wrap: wrap;
+
+    .btn {
+        justify-content: center;
+    }
+}
+
 .card-guide {
     display: grid;
     gap: 14px;

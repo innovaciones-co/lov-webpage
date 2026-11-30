@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Modal } from "../../../../shared/components/modal/modal";
 import { ICCID_PREFIX } from '../../../activate-sim/components/iccid-validation-form/iccid-validation-form';
 import { PortabilityService } from '../../services/portability.service';
@@ -22,7 +23,7 @@ type Field = 'lovSuffix' | 'iccidDigits';
 @Component({
   selector: 'app-portability-information-form',
   standalone: true,
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, RouterLink, Modal],
   templateUrl: './portability-information-form.component.html',
   styleUrl: './portability-information-form.component.scss'
 })
