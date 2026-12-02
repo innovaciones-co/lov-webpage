@@ -1,3 +1,10 @@
+## [1.86.3](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.2...v1.86.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **portability:** new texts, red status button and the ID issue date ([4fcd130](https://github.com/innovaciones-co/lov-webpage/commit/4fcd1308ec691da9e21edf0c9949e44546edb32a))
+
 ## [1.86.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.1...v1.86.2) (2026-11-30)
 
 
