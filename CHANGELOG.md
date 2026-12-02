@@ -1,3 +1,10 @@
+## [1.86.4](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.3...v1.86.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* **portability:** read the ID issue date in any of the platform's formats ([921aa28](https://github.com/innovaciones-co/lov-webpage/commit/921aa2879a1d86ca883de665e21ba24d30fbc24d))
+
 ## [1.86.3](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.2...v1.86.3) (2026-12-02)
 
 
