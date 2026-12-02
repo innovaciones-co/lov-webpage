@@ -151,6 +151,16 @@
                 transform: translateY(-1px);
                 box-shadow: 0 14px 28px rgba(#066EF1, 0.36);
             }
+
+            // The brand red, for a page's main action (e.g. checking a port-in).
+            &.link-button--red {
+                background: linear-gradient(90deg, #FF0000, #D90000);
+                box-shadow: 0 10px 22px rgba(#FF0000, 0.28);
+
+                &:hover {
+                    box-shadow: 0 14px 28px rgba(#FF0000, 0.36);
+                }
+            }
         }
     }
 }
