@@ -154,7 +154,10 @@ export class CustomerInformationFormComponent {
         this.form().patchValue(draft);
       } else if (customer) {
         const { document, address, givenName, familyName } = customer;
+        // The issue date typed when the SIM was activated, if the platform gives it back.
+        const issueDate = String(document?.issueDate ?? '').slice(0, 10).replace(/\//g, '-');
         this.form().patchValue({
+          documentIssueDate: /^\d{4}-\d{2}-\d{2}$/.test(issueDate) ? issueDate : '',
           documentID: document?.id ?? '',
           documentType: document?.type ?? '',
           address: address?.line1 ?? '',

@@ -9,5 +9,5 @@ import { SuccessfulProcessComponent } from '../../../../shared/components/succes
 })
 export class SuccessfulPortability {
   icon = '/email.png';
-  title = '¡Tu portabilidad a LOV está en proceso!';
+  title = '¡Tu portabilidad a LOV está en proceso de aceptación de tu operador actual!';
 }

@@ -121,7 +121,9 @@ export class ActivateSimService {
                 const thirdBody = {
                     transparentData: {
                         documentId: documentData?.documentId || documentData?.documentID,
-                        documentType: documentData?.documentType
+                        documentType: documentData?.documentType,
+                        // The ID card's issue date (yyyy-mm-dd), checked with TransUnion in the step before.
+                        issueDate: documentData?.documentIssueDate
                     }
                 };
 

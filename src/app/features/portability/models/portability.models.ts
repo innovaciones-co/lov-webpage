@@ -19,6 +19,7 @@ export interface SubscriptionResponse {
     document?: {
         id: string;
         type: string;
+        issueDate?: string; // sent as transparentData.issueDate when the SIM is activated
     };
     email?: string;
     emailVerified?: boolean;
