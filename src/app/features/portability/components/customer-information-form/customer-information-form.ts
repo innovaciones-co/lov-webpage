@@ -19,6 +19,16 @@ export interface CustomerInformationData {
 
 type DigitsField = 'nip' | 'documentID';
 
+/** The platform's document issue date (yyyy-mm-dd, yyyy/mm/dd, dd/mm/yyyy or a full timestamp) as YYYY-MM-DD, or ''. */
+export function isoDate(value: string | null | undefined): string {
+  const text = String(value ?? '').trim();
+  let match = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (match) return [match[1], match[2].padStart(2, '0'), match[3].padStart(2, '0')].join('-');
+  match = text.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (match) return [match[3], match[2].padStart(2, '0'), match[1].padStart(2, '0')].join('-');
+  return '';
+}
+
 /** Tomorrow, as the form's YYYY-MM-DD value and a short label ("mañana, vie 6 nov"). */
 function soonestPortinDate(): { iso: string; label: string } {
   const date = new Date();
@@ -155,9 +165,8 @@ export class CustomerInformationFormComponent {
       } else if (customer) {
         const { document, address, givenName, familyName } = customer;
         // The issue date typed when the SIM was activated, if the platform gives it back.
-        const issueDate = String(document?.issueDate ?? '').slice(0, 10).replace(/\//g, '-');
         this.form().patchValue({
-          documentIssueDate: /^\d{4}-\d{2}-\d{2}$/.test(issueDate) ? issueDate : '',
+          documentIssueDate: isoDate(document?.issueDate),
           documentID: document?.id ?? '',
           documentType: document?.type ?? '',
           address: address?.line1 ?? '',
