@@ -1,0 +1,15 @@
+<ol class="join" aria-label="Pasos para ser LOV">
+    @for (step of steps; track step.n) {
+    <li class="join__item">
+        @if (step.n === current()) {
+        <span class="join__step join__step--current" aria-current="step">
+            <span class="join__n">{{ step.n }}</span>{{ step.label }}
+        </span>
+        } @else {
+        <a class="join__step" [routerLink]="step.route" [fragment]="step.fragment">
+            <span class="join__n">{{ step.n }}</span>{{ step.label }}
+        </a>
+        }
+    </li>
+    }
+</ol>

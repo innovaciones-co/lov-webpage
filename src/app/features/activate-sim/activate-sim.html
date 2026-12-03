@@ -1,6 +1,8 @@
 <div class="container">
     <app-page-header eyebrow="Activación" title="Activa tu SIM en segundos" accent="en segundos" icon="sim_card">
-        Solo necesitarás tus datos personales y el número de tu SIM.
+        <p>Solo necesitarás tus datos personales y el número de tu SIM.</p>
+        <p class="buy-sim">¿No tienes SIM? <a routerLink="/" fragment="get-sim">Cómprala aquí</a></p>
+        <app-join-steps [current]="2" />
     </app-page-header>
     <ol class="steps" aria-label="Pasos para activar tu SIM">
         @for (step of steps; track step.n) {

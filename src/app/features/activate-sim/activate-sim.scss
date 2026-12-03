@@ -1,6 +1,12 @@
 @use '../../../styles/variables' as *;
 @use '../../../styles/mixins' as *;
 
+.buy-sim a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 // Progress across the three steps.
 .steps {
     display: flex;

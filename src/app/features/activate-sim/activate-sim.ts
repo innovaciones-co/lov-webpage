@@ -2,11 +2,13 @@ import { Component, computed, signal } from '@angular/core';
 import { DocumentValidation, DocumentValidationData } from './components/document-validation/document-validation';
 import { IccidValidationForm, IccidValidationFormData } from "./components/iccid-validation-form/iccid-validation-form";
 import { PersonalInfoForm, PersonalInfoFormData } from './components/personal-info-form/personal-info-form';
+import { RouterLink } from '@angular/router';
+import { JoinSteps } from '../../shared/components/join-steps/join-steps';
 import { PageHeader } from '../../shared/components/page-header/page-header';
 
 @Component({
   selector: 'app-activate-sim',
-  imports: [IccidValidationForm, PersonalInfoForm, DocumentValidation, PageHeader],
+  imports: [IccidValidationForm, PersonalInfoForm, DocumentValidation, PageHeader, JoinSteps, RouterLink],
   templateUrl: './activate-sim.html',
   styleUrl: './activate-sim.scss',
 })

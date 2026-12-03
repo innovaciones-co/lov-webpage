@@ -40,9 +40,9 @@ export class Menu implements OnInit {
       id: 'ser-lov',
       label: 'Quiero ser LOV',
       links: [
-        { step: 1, label: 'Activar SIM', description: 'Actívala en segundos', icon: 'sim_card', route: '/activar-sim' },
-        { step: 2, label: 'Portabilidad', description: 'Trae tu número a LOV', icon: 'sync_alt', route: '/portabilidad' },
-        { step: 3, label: 'Adquiere tu SIM', description: 'Pídela en línea y recíbela en casa', icon: 'shopping_bag', route: '/', fragment: 'get-sim' },
+        { step: 1, label: 'Adquiere tu SIM', description: 'Pídela en línea y recíbela en casa', icon: 'shopping_bag', route: '/', fragment: 'get-sim' },
+        { step: 2, label: 'Activar SIM', description: 'Actívala en segundos', icon: 'sim_card', route: '/activar-sim' },
+        { step: 3, label: 'Portabilidad', description: 'Trae tu número a LOV', icon: 'sync_alt', route: '/portabilidad' },
       ]
     },
     {

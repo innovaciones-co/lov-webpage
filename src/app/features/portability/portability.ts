@@ -6,6 +6,7 @@ import { NavigationTabsComponent } from "../../shared/components/navigation-tabs
 import { NewPortabilityComponent } from './components/new-portability/new-portability';
 import { PortabilityStatusComponent } from './components/portability-status/portability-status';
 import { DeviceDetectionService } from '../../core/services/device-detection.service';
+import { JoinSteps } from '../../shared/components/join-steps/join-steps';
 import { PageHeader } from '../../shared/components/page-header/page-header';
 
 interface Tab {
@@ -27,7 +28,7 @@ interface TabTitles {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule,
     ReactiveFormsModule,
-    NavigationTabsComponent, PageHeader],
+    NavigationTabsComponent, PageHeader, JoinSteps],
 })
 export class Portability implements OnInit {
   private route = inject(ActivatedRoute);
