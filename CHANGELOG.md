@@ -1,3 +1,10 @@
+# [1.87.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.4...v1.87.0) (2026-12-03)
+
+
+### Features
+
+* **menu:** "Quiero ser LOV" with the steps to join, instead of Recargas ([a9c856d](https://github.com/innovaciones-co/lov-webpage/commit/a9c856da7111ae0683e9040f6534909eb9fda0df))
+
 ## [1.86.4](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.3...v1.86.4) (2026-12-02)
 
 
