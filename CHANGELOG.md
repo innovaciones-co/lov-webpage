@@ -1,3 +1,10 @@
+# [1.88.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.87.0...v1.88.0) (2026-12-03)
+
+
+### Features
+
+* the steps to join LOV start with getting the SIM ([532d3c7](https://github.com/innovaciones-co/lov-webpage/commit/532d3c751fddc531b4db85ec24a1ac0c1544a5e6))
+
 # [1.87.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.86.4...v1.87.0) (2026-12-03)
 
 
