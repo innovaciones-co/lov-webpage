@@ -114,6 +114,7 @@ $h-desktop: 82px;
     font-size: 0.98rem;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease;
 
@@ -183,6 +184,11 @@ $h-desktop: 82px;
     }
 }
 
+// "Quiero ser LOV": the steps in order, one under the other.
+.mega--steps {
+    grid-template-columns: minmax(290px, 1fr);
+}
+
 .nav-dropdown:hover,
 .nav-dropdown:focus-within {
     .mega {
@@ -229,6 +235,12 @@ $h-desktop: 82px;
     color: $lov-blue;
     font-size: 22px;
     transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mega__icon--step {
+    font-family: $font-display;
+    font-size: 1.1rem;
+    font-weight: 800;
 }
 
 .mega__text {

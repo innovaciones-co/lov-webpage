@@ -10,10 +10,14 @@ interface MenuLink {
   description: string;
   icon: string;
   route: string;
+  /** Section of the page to scroll to. */
+  fragment?: string;
+  /** Number shown instead of the icon, for links that are steps. */
+  step?: number;
 }
 
 interface MenuSection {
-  id: 'tramites' | 'nosotros';
+  id: 'ser-lov' | 'tramites' | 'nosotros';
   label: string;
   links: MenuLink[];
 }
@@ -33,11 +37,18 @@ export class Menu implements OnInit {
 
   readonly sections: MenuSection[] = [
     {
+      id: 'ser-lov',
+      label: 'Quiero ser LOV',
+      links: [
+        { step: 1, label: 'Activar SIM', description: 'Actívala en segundos', icon: 'sim_card', route: '/activar-sim' },
+        { step: 2, label: 'Portabilidad', description: 'Trae tu número a LOV', icon: 'sync_alt', route: '/portabilidad' },
+        { step: 3, label: 'Adquiere tu SIM', description: 'Pídela en línea y recíbela en casa', icon: 'shopping_bag', route: '/', fragment: 'get-sim' },
+      ]
+    },
+    {
       id: 'tramites',
       label: 'Trámites',
       links: [
-        { label: 'Portabilidad', description: 'Trae tu número a LOV', icon: 'sync_alt', route: '/portabilidad' },
-        { label: 'Activar SIM', description: 'Actívala en segundos', icon: 'sim_card', route: '/activar-sim' },
         { label: 'Bloqueo de equipo', description: 'En caso de pérdida o robo', icon: 'phonelink_lock', route: '/bloqueo-equipo' },
         { label: 'PQR', description: 'Peticiones, quejas y reclamos', icon: 'support_agent', route: '/pqr' },
       ]
@@ -89,7 +100,12 @@ export class Menu implements OnInit {
 
   isSectionActive(section: MenuSection): boolean {
     const path = this.currentRoute().split(/[?#]/)[0];
-    return section.links.some(link => path === link.route || path.startsWith(link.route + '/'));
+    return section.links.some(link => !link.fragment && (path === link.route || path.startsWith(link.route + '/')));
+  }
+
+  /** The desktop panel stays open while a link in it has the focus: let go of it after choosing one. */
+  closeDropdown(): void {
+    (this.document.activeElement as HTMLElement | null)?.blur();
   }
 
   toggleMobileMenu(): void {
