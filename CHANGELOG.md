@@ -1,3 +1,10 @@
+## [1.89.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.89.0...v1.89.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* a wrong PUK no longer signs the customer out ([ba16c78](https://github.com/innovaciones-co/lov-webpage/commit/ba16c78e2f94140d9cbf3230046c7ee0b2f0f2a4))
+
 # [1.89.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.88.0...v1.89.0) (2026-12-04)
 
 
