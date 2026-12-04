@@ -9,7 +9,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     // Skip auth header for auth-related requests
     const isAuthRequest = req.url.includes('/api/authentication/');
 
-    if (isAuthRequest) {
+    // The SIM check doesn't use the session: its 401 means the PUK doesn't match the serial.
+    const isSimCheck = req.url.includes('/api/sim/validate');
+
+    if (isAuthRequest || isSimCheck) {
         return next(req);
     }
 
