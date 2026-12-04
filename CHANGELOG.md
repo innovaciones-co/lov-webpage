@@ -1,3 +1,10 @@
+# [1.90.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.89.1...v1.90.0) (2026-12-04)
+
+
+### Features
+
+* buy a SIM on the site, "Quiero ser LOV" always on top (app too), and why a port-in failed ([05709cb](https://github.com/innovaciones-co/lov-webpage/commit/05709cb4610ade592cdac5155806dcbe1240452b))
+
 ## [1.89.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.89.0...v1.89.1) (2026-12-04)
 
 
