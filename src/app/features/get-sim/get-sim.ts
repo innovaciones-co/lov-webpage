@@ -1,9 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-get-sim',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './get-sim.html',
   styleUrl: './get-sim.scss'
 })

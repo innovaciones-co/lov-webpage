@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, inject, OnInit, signal, computed } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NavigationTabsComponent } from "../../shared/components/navigation-tabs/navigation-tabs";
 import { NewPortabilityComponent } from './components/new-portability/new-portability';
 import { PortabilityStatusComponent } from './components/portability-status/portability-status';
@@ -28,7 +28,7 @@ interface TabTitles {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule,
     ReactiveFormsModule,
-    NavigationTabsComponent, PageHeader, JoinSteps],
+    NavigationTabsComponent, PageHeader, JoinSteps, RouterLink],
 })
 export class Portability implements OnInit {
   private route = inject(ActivatedRoute);
