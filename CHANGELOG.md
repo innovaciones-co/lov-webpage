@@ -1,3 +1,10 @@
+# [1.89.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.88.0...v1.89.0) (2026-12-04)
+
+
+### Features
+
+* buying a SIM and porting a number link to activating it ([59272be](https://github.com/innovaciones-co/lov-webpage/commit/59272be47580a3c31298610fa033430cdffb9db1))
+
 # [1.88.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.87.0...v1.88.0) (2026-12-03)
 
 
