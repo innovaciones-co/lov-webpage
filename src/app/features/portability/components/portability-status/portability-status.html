@@ -62,10 +62,16 @@
             <p class="result__eyebrow">Estado de tu portabilidad</p>
             <h3 class="result__status">{{ display.status }}</h3>
             @if (display.message) {
-            <p class="result__message" [innerHTML]="display.message"></p>
+            <p class="result__message">{{ display.message }}</p>
             }
-            @if (display.date) {
+            @for (reason of display.reasons; track reason) {
+            <p class="result__message"><strong>Motivo:</strong> {{ reason }}</p>
+            }
+            @if (display.date && display.tone !== 'failed') {
             <p class="result__message">Fecha programada: <strong>{{ display.date | date: 'd MMM y' }}</strong></p>
+            }
+            @if (display.tone === 'failed') {
+            <button type="button" class="btn result__retry" (click)="requestAgain()">Solicitar de nuevo</button>
             }
         </div>
     </section>

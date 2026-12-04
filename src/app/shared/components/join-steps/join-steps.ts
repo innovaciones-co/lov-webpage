@@ -14,8 +14,8 @@ import { RouterLink } from '@angular/router';
 export class JoinSteps {
   current = input.required<number>();
 
-  readonly steps: { n: number; label: string; route: string; fragment?: string }[] = [
-    { n: 1, label: 'Adquiere tu SIM', route: '/', fragment: 'get-sim' },
+  readonly steps: { n: number; label: string; route: string }[] = [
+    { n: 1, label: 'Adquiere tu SIM', route: '/comprar-sim' },
     { n: 2, label: 'Actívala', route: '/activar-sim' },
     { n: 3, label: 'Trae tu número', route: '/portabilidad' },
   ];

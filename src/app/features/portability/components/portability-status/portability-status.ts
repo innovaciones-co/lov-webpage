@@ -1,8 +1,9 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiResponse } from '../../../../core/models/api-response.model';
+import { NavigationTabsComponent } from '../../../../shared/components/navigation-tabs/navigation-tabs';
 import { ErrorCard } from '../../../../shared/components/error-card/error-card';
 import { getPortabilityErrorMessage } from '../../../../core/constants/portability-error-codes';
 import { getPortabilityStateMessage } from '../../../../core/constants/portability-status-codes';
@@ -17,6 +18,8 @@ export interface PortabilityStatusComponentData {
 export interface StatusDisplay {
   status: string;
   message: string;
+  /** Why it was rejected, one line per reason. */
+  reasons: string[];
   tone: 'progress' | 'done' | 'failed' | 'none';
   icon: string;
   date?: string;
@@ -36,6 +39,8 @@ const FAILED_STATES = ['PortFailed', 'PortInAbdRejected'];
 })
 export class PortabilityStatusComponent {
   portabilityService = inject(PortabilityService);
+  private readonly tabs = inject(NavigationTabsComponent, { optional: true });
+  private readonly document = inject(DOCUMENT);
 
   formSubmit = output<PortabilityStatusComponentData>();
   isLoading = signal(false);
@@ -79,33 +84,39 @@ export class PortabilityStatusComponent {
       return {
         status: 'Sin portabilidad en proceso',
         message: 'No hay ninguna portabilidad en proceso para ese número.',
+        reasons: [],
         tone: 'none',
         icon: 'info'
       };
-    }
-
-    let errorMessage = '';
-    if (status.errorMessage) {
-      try {
-        const parsedError = JSON.parse(status.errorMessage);
-        const errorCode = Array.isArray(parsedError) ? parsedError[0] : parsedError;
-        errorMessage = getPortabilityErrorMessage(errorCode) || '';
-      } catch (e) {
-        // Si no es JSON válido, usar el string tal cual
-        errorMessage = getPortabilityErrorMessage(status.errorMessage) || '';
-      }
     }
 
     const done = DONE_STATES.includes(status.state);
     const failed = FAILED_STATES.includes(status.state);
     return {
       status: getPortabilityStateMessage(status.state) || 'Estado desconocido',
-      message: errorMessage,
+      message: '',
+      reasons: done ? [] : this.reasonsOf(status.errorMessage, failed),
       tone: done ? 'done' : failed ? 'failed' : 'progress',
       icon: done ? 'check_circle' : failed ? 'error' : 'sync',
       date: status.portingDate
     };
   });
+
+  /**
+   * CYAN sends the rejection codes in different shapes (a code, a JSON list, inside a text):
+   * whatever known code is in there is explained.
+   */
+  private reasonsOf(errorMessage: string | undefined, failed: boolean): string[] {
+    const codes = errorMessage?.match(/(?:REC\d{2}(?:ABD|PRT)|ERROR|ERRSOAP)\d+/g) ?? [];
+    const reasons = [...new Set(codes)].map(code => getPortabilityErrorMessage(code) ?? `Código ${code}`);
+    return reasons.length || !failed ? reasons : ['El operador no informó el motivo. Escríbenos por WhatsApp y lo revisamos contigo.'];
+  }
+
+  /** Back to the request form, in the other tab. */
+  requestAgain(): void {
+    this.tabs?.selectTab('new-portability');
+    this.document.querySelector('app-navigation-tabs')?.scrollIntoView({ behavior: 'smooth' });
+  }
 
   onSubmit(): void {
     this.form().markAllAsTouched();

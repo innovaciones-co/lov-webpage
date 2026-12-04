@@ -1,0 +1,90 @@
+<section id="buy-sim">
+    <div class="inner">
+        <div class="info">
+            <img class="info__img" src="sim-lov-front.png" width="840" height="537" alt="SIM card LOV">
+
+            <h1 class="title">Tu SIM card LOV <span class="title__accent">vale $0</span></h1>
+            <p class="lead">Solo pagas el envío a la puerta de tu casa: <strong>$20.000</strong>.</p>
+            <app-join-steps [current]="1" />
+
+            <h2 class="info__subtitle">¿Qué trae?</h2>
+            <ul class="benefits">
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">signal_cellular_alt</span>
+                    <span>Saldo de bienvenida: <strong>1 GB + 150 minutos</strong> todo destino</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                    <span>Con tu consumo <strong>apoyas a las causas sociales</strong> de nuestras ONG aliadas</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+                    <span><strong>Telemedicina</strong> en los planes de 30 días</span>
+                </li>
+            </ul>
+        </div>
+
+        <form class="card" [formGroup]="form" (ngSubmit)="pay()">
+            <h2 class="card__title">
+                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                ¿A dónde te la enviamos?
+            </h2>
+
+            <input-text-field label="Nombre completo" autocomplete="name" [control]="form.controls.fullName"
+                [error]="errorOf(form.controls.fullName, 'Escribe tu nombre completo')"></input-text-field>
+            <div class="fields-row">
+                <input-text-field label="Teléfono de contacto" placeholder="3001234567" type="tel" autocomplete="tel-national"
+                    [control]="form.controls.phone"
+                    [error]="errorOf(form.controls.phone, 'Escribe un celular de 10 dígitos')"></input-text-field>
+                <input-text-field label="Correo electrónico" type="email" autocomplete="email" [control]="form.controls.email"
+                    [error]="errorOf(form.controls.email, 'Escribe un correo válido')"></input-text-field>
+            </div>
+            <input-text-field label="Dirección de envío" placeholder="Calle 10 # 20-30, apto 401" autocomplete="street-address"
+                [control]="form.controls.address"
+                [error]="errorOf(form.controls.address, 'Escribe la dirección completa')"></input-text-field>
+            <input-text-field label="Ciudad / Departamento" placeholder="Cali, Valle del Cauca" [control]="form.controls.city"
+                [error]="errorOf(form.controls.city, 'Escribe la ciudad y el departamento')"></input-text-field>
+
+            <fieldset class="methods">
+                <legend>Elige cómo pagar</legend>
+                <label class="method">
+                    <input type="radio" name="method" [checked]="method() === PaymentMethod.WEB_CHECKOUT"
+                        (change)="method.set(PaymentMethod.WEB_CHECKOUT)">
+                    <span class="method__text"><strong>PSE, tarjeta o Daviplata</strong> Débito o crédito</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+                </label>
+                @if (nequiAvailable()) {
+                <label class="method">
+                    <input type="radio" name="method" [checked]="method() === PaymentMethod.NEQUI" (change)="selectNequi()">
+                    <span class="method__text"><strong>Nequi</strong> Apruebas el pago en tu app</span>
+                    <img src="nequi-logo.png" alt="">
+                </label>
+                }
+            </fieldset>
+            @if (method() === PaymentMethod.NEQUI) {
+            <input-text-field label="Celular de tu cuenta Nequi" placeholder="3001234567" type="tel" [control]="nequiPhone"
+                [error]="errorOf(nequiPhone, 'Escribe un celular de 10 dígitos')"></input-text-field>
+            }
+
+            <dl class="total">
+                <div><dt>SIM card LOV</dt><dd>$0</dd></div>
+                <div><dt>Envío a tu casa</dt><dd>$20.000</dd></div>
+                <div class="total__sum"><dt>Total a pagar</dt><dd>$20.000</dd></div>
+            </dl>
+
+            @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+            }
+
+            <button class="cta" type="submit" [disabled]="sending()">
+                {{ sending() ? 'Un momento…' : 'Pagar $20.000' }}
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <p class="legal">
+                Te llega en 1 a 3 días hábiles. Al pagar autorizas el
+                <a href="/docs/politicas_de_tratamiento_de_datos_personales_new.pdf" target="_blank" rel="noopener">tratamiento de tus datos personales</a>.
+            </p>
+        </form>
+    </div>
+</section>

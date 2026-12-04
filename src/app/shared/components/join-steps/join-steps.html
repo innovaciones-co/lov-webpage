@@ -6,7 +6,7 @@
             <span class="join__n">{{ step.n }}</span>{{ step.label }}
         </span>
         } @else {
-        <a class="join__step" [routerLink]="step.route" [fragment]="step.fragment">
+        <a class="join__step" [routerLink]="step.route">
             <span class="join__n">{{ step.n }}</span>{{ step.label }}
         </a>
         }

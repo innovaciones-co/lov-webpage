@@ -1,0 +1,304 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// LOV logo colors.
+$lov-blue: #066EF1;
+$lov-red: #FF0000;
+$ink: #052B6C;
+$body: #4a4865;
+
+#buy-sim {
+    padding: 2rem 1.25rem 3rem;
+    background:
+        // Brand manual "destello": a soft light flare at the top of every section.
+        radial-gradient(ellipse at 50% -15%, rgba(0, 160, 255, 0.16), transparent 55%),
+        #f7f9fd;
+
+    @include tablet {
+        padding: 3.5rem 2rem 4.5rem;
+    }
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 1120px;
+    margin: 0 auto;
+
+    @include tablet {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+.info__img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin: 0 auto 1.25rem;
+    border-radius: 18px;
+    filter: drop-shadow(0 16px 22px rgba($ink, 0.24));
+
+    @include tablet {
+        max-width: 340px;
+        margin: 0 0 2rem;
+    }
+}
+
+.title {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: $ink;
+}
+
+.title__accent {
+    color: $lov-blue;
+    white-space: nowrap;
+}
+
+.lead {
+    margin: 0.75rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: $body;
+
+    strong {
+        color: $ink;
+        white-space: nowrap;
+    }
+}
+
+.info__subtitle {
+    margin: 1.75rem 0 0.75rem;
+    padding: 0;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $ink;
+}
+
+.benefits {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 1.02rem;
+        line-height: 1.4;
+        color: $body;
+    }
+
+    strong {
+        color: $ink;
+    }
+
+    .material-symbols-outlined {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: rgba($lov-blue, 0.10);
+        color: $lov-blue;
+    }
+
+    li:nth-child(2) .material-symbols-outlined {
+        background: rgba($lov-red, 0.08);
+        color: $lov-red;
+    }
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 22px 20px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 1px 2px rgba($ink, 0.04), 0 14px 36px rgba($ink, 0.10);
+
+    @include tablet {
+        padding: 28px;
+    }
+}
+
+.card__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $ink;
+
+    .material-symbols-outlined {
+        color: $lov-blue;
+    }
+}
+
+.fields-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 14px;
+
+    @include large {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.methods {
+    display: grid;
+    gap: 10px;
+    margin: 0.25rem 0 0.5rem;
+    padding: 0;
+    border: none;
+
+    legend {
+        margin-bottom: 10px;
+        padding: 0;
+        font-weight: 700;
+        color: $ink;
+    }
+}
+
+.method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid rgba($ink, 0.16);
+    border-radius: 14px;
+    cursor: pointer;
+
+    &:has(input:checked) {
+        border-color: $lov-blue;
+        background: rgba($lov-blue, 0.05);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid rgba($lov-blue, 0.35);
+        outline-offset: 2px;
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: $lov-blue;
+    }
+
+    img {
+        width: auto;
+        height: 20px;
+    }
+
+    .material-symbols-outlined {
+        color: $lov-blue;
+    }
+}
+
+.method__text {
+    flex: 1;
+    font-size: 0.88rem;
+    color: $body;
+
+    strong {
+        display: block;
+        font-size: 0.98rem;
+        color: $ink;
+    }
+}
+
+.total {
+    margin: 0.25rem 0 0.5rem;
+    padding-top: 12px;
+    border-top: 1px solid rgba($ink, 0.12);
+    color: $body;
+
+    div {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+    }
+
+    dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.total__sum {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $ink;
+}
+
+.error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba($lov-red, 0.07);
+    color: #b00000;
+    font-size: 0.92rem;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 999px;
+    background: $lov-blue;
+    color: white;
+    font-family: $font-display;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: #0559C9;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: progress;
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba($lov-blue, 0.35);
+        outline-offset: 3px;
+    }
+}
+
+.legal {
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    text-align: center;
+    color: #6b6987;
+
+    a {
+        color: $lov-blue;
+    }
+}

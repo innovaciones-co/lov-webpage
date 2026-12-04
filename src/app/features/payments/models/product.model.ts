@@ -25,7 +25,8 @@ export abstract class Product {
 export enum ProductType {
     BUNDLE = 'BUNDLE',
     TOPUP = 'TOPUP',
-    PLAN = 'PLAN'
+    PLAN = 'PLAN',
+    SIM = 'SIM'
 }
 
 // Interface for summary view data

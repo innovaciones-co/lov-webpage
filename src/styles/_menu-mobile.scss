@@ -12,6 +12,78 @@ $h-tablet: 72px;
 
 app-menu {
 
+    // "Quiero ser LOV" stands out: its own button on phones, a solid link on computers.
+    .btn-join,
+    .nav-menu .nav-link.nav-link--join {
+        border: none;
+        border-radius: 999px;
+        background: $lov-blue;
+        color: #fff;
+        font-family: $font-display;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover {
+            background: #0559C9;
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 3px solid rgba($lov-blue, 0.35);
+            outline-offset: 2px;
+        }
+    }
+
+    .nav-menu .nav-link.nav-link--join {
+        margin: 0 6px;
+        padding: 0 10px 0 16px;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    .btn-join {
+        height: 42px;
+        padding: 0 16px;
+        font-size: 0.95rem;
+
+        @include large {
+            display: none;
+        }
+    }
+
+    // Logo, both buttons and the menu in one row, on the narrowest phones too.
+    @include mobile {
+        .header .nav-container {
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .header .nav-actions {
+            gap: 6px;
+        }
+
+        .btn-join,
+        .header .btn-recharge {
+            height: 38px;
+            padding: 0 11px;
+            font-size: 0.82rem;
+
+            .material-symbols-outlined {
+                display: none;
+            }
+        }
+    }
+
+    // No room for both: recharging is still in the menu.
+    @media (max-width: 349px) {
+        .header .btn-recharge {
+            display: none;
+        }
+    }
+
     .mobile-panel {
         position: fixed;
         top: $h-mobile;

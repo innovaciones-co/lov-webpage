@@ -238,16 +238,22 @@ $ink: #052B6C;
 }
 
 .sim-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 20px;
+    display: flex; // side by side, as wide as the steps above; stacked where they don't fit
+    flex-flow: row-reverse wrap; // the main button on the right, and first when stacked
+    gap: 14px;
+    width: 100%;
+    max-width: 520px;
     margin-top: 0.75rem;
+
+    > * {
+        flex: 1 1 215px;
+    }
 }
 
 .sim-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     height: 56px;
     padding: 0 28px;
@@ -261,7 +267,7 @@ $ink: #052B6C;
     font-size: 1.05rem;
     font-weight: 800;
     letter-spacing: 0.2px;
-    cursor: pointer;
+    text-decoration: none;
     box-shadow: 0 10px 24px rgba($brand-purple, 0.32);
     transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -290,36 +296,45 @@ $ink: #052B6C;
     }
 }
 
-.sim-secure {
+.sim-have {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: #6b6987;
-    font-size: 0.85rem;
+    justify-content: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 4px 20px;
+    border: 2px solid $brand-blue;
+    border-radius: 999px;
+    background: white;
+    color: $ink;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    strong {
+        display: block;
+        color: $brand-blue;
+        font-family: $font-display;
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
 
     .material-symbols-outlined {
-        font-size: 18px;
-        color: #00A0FF;
-    }
-}
-
-.sim-have {
-    margin: 0;
-    color: #4a4865;
-    font-size: 1.02rem;
-
-    a {
         color: $brand-blue;
-        font-weight: 700;
-        text-decoration: underline;
-        text-underline-offset: 3px;
+        font-size: 22px;
     }
-}
 
-@include mobile {
-    .sim-cta {
-        width: 100%;
-        justify-content: center;
+    &:hover {
+        background: rgba($brand-blue, 0.06);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba($brand-blue, 0.2);
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba($brand-blue, 0.4);
+        outline-offset: 3px;
     }
 }
 

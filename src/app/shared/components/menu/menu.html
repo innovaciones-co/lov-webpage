@@ -11,15 +11,15 @@
             </li>
             @for (section of sections; track section.id) {
             <li class="nav-dropdown">
-                <button type="button" class="nav-link" [class.active]="isSectionActive(section)"
+                <button type="button" class="nav-link" [class.nav-link--join]="section.id === 'ser-lov'"
+                    [class.active]="isSectionActive(section)"
                     aria-haspopup="true">
                     {{ section.label }}
                     <span class="material-symbols-outlined nav-link__chevron" aria-hidden="true">expand_more</span>
                 </button>
                 <div class="mega" [class.mega--steps]="section.id === 'ser-lov'">
                     @for (link of section.links; track link.route) {
-                    <a class="mega__item" (click)="closeDropdown()" [routerLink]="link.route" [fragment]="link.fragment"
-                        [routerLinkActive]="link.fragment ? '' : 'active'">
+                    <a class="mega__item" (click)="closeDropdown()" [routerLink]="link.route" routerLinkActive="active">
                         @if (link.step) {
                         <span class="mega__icon mega__icon--step">{{ link.step }}</span>
                         } @else {
@@ -49,7 +49,9 @@
                 Iniciar sesión
             </a>
             }
-            <a routerLink="/recargas" class="btn-recharge">
+            <button type="button" class="btn-join" (click)="toggleJoin()" aria-controls="mobile-panel"
+                [attr.aria-expanded]="mobileOpen() && openSection() === 'ser-lov'">Quiero ser LOV</button>
+            <a routerLink="/recargas" class="btn-recharge" (click)="closeMobileMenu()">
                 <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
                 Recargar
             </a>
@@ -88,8 +90,7 @@
                 @if (openSection() === section.id) {
                 <div class="mobile-section__links">
                     @for (link of section.links; track link.route) {
-                    <a class="mega__item" [routerLink]="link.route" [fragment]="link.fragment"
-                        [routerLinkActive]="link.fragment ? '' : 'active'" (click)="closeMobileMenu()">
+                    <a class="mega__item" [routerLink]="link.route" routerLinkActive="active" (click)="closeMobileMenu()">
                         @if (link.step) {
                         <span class="mega__icon mega__icon--step">{{ link.step }}</span>
                         } @else {

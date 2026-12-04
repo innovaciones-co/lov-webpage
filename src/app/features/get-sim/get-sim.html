@@ -51,17 +51,15 @@
             </ol>
 
             <div class="sim-actions">
-                <button type="button" class="sim-cta" (click)="purchaseSim()">
+                <a class="sim-cta" routerLink="/comprar-sim">
                     Obtener mi SIM
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                </button>
-                <span class="sim-secure">
-                    <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-                    Pago seguro con OnePay
-                </span>
+                </a>
+                <a class="sim-have" routerLink="/activar-sim">
+                    <span>¿Ya tienes tu SIM? <strong>Actívala aquí</strong></span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
             </div>
-
-            <p class="sim-have">¿Ya tienes tu SIM? <a routerLink="/activar-sim">Actívala aquí</a></p>
         </div>
 
     </div>

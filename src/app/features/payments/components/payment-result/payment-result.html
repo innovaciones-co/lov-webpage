@@ -36,7 +36,11 @@
       <div class="status-content">
         <h1>{{ getStatusDisplayText(orderData.paymentStatus) }}</h1>
         <p class="status-description">
-          @if (isSuccessStatus(orderData.paymentStatus)) {
+          @if (isSuccessStatus(orderData.paymentStatus) && isSim(orderData)) {
+          Tu SIM va en camino: te llega en 1 a 3 días hábiles. Cuando la tengas, <a routerLink="/activar-sim">actívala aquí</a>.
+          } @else if (isFailureStatus(orderData.paymentStatus) && isSim(orderData)) {
+          Tu pago no se completó. <a routerLink="/comprar-sim">Intenta de nuevo</a>.
+          } @else if (isSuccessStatus(orderData.paymentStatus)) {
           Tu pago se ha procesado exitosamente
           } @else if (isFailureStatus(orderData.paymentStatus)) {
           Tu pago ha sido cancelado
@@ -92,10 +96,12 @@
         <span class="label">Email:</span>
         <span class="value">{{ orderData.buyerEmail }}</span>
       </div>
+      @if (orderData.buyerPhone) {
       <div class="detail-row">
         <span class="label">Teléfono:</span>
         <span class="value">+{{ orderData.buyerPhone | msisdn }}</span>
       </div>
+      }
     </div>
 
     @if (isProcessingStatus(orderData.paymentStatus)) {

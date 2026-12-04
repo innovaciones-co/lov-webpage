@@ -1,8 +1,9 @@
 import { AsyncPipe, CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 import { OrderResponse, PaymentStatus } from '../../models/order.model';
+import { ProductType } from '../../models/product.model';
 import { PaymentService } from '../../services/payment.service';
 import { Loading } from "../../../../shared/components/loading/loading";
 import { MsisdnPipe } from "../../../../core/pipes/msisdn.pipe";
@@ -10,7 +11,7 @@ import { NequiWaiting } from "../nequi-waiting/nequi-waiting";
 
 @Component({
     selector: 'app-payment-result',
-    imports: [CurrencyPipe, AsyncPipe, Loading, MsisdnPipe, NequiWaiting],
+    imports: [RouterLink, CurrencyPipe, AsyncPipe, Loading, MsisdnPipe, NequiWaiting],
     templateUrl: './payment-result.html',
     styleUrl: './payment-result.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
@@ -90,6 +91,10 @@ export class PaymentResultComponent {
 
     isProcessingStatus(status: PaymentStatus): boolean {
         return status === 'INITIATED' || status === 'PENDING';
+    }
+
+    isSim(order: OrderResponse): boolean {
+        return order.details?.items?.[0]?.type === ProductType.SIM;
     }
 
     onGoToDashboard(): void {

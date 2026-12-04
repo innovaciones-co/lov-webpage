@@ -21,3 +21,9 @@
         text-align: center;
     }
 }
+
+// Clear of the fixed menu when scrolled to.
+app-navigation-tabs {
+    display: block;
+    scroll-margin-top: 90px;
+}

@@ -32,6 +32,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/construimos-juntos/conectividad').then(m => m.CjConectividad)
     },
     {
+        path: 'comprar-sim',
+        title: 'Compra tu SIM | LOV Mobile',
+        loadComponent: () => import('./features/buy-sim/buy-sim').then(m => m.BuySim)
+    },
+    {
         path: 'telemedicina',
         title: 'Salud al alcance de tu mano | Telemedicina LOV',
         loadComponent: () => import('./features/telemedicine/telemedicine').then(m => m.Telemedicine)

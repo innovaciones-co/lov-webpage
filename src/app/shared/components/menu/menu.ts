@@ -1,6 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, NavigationSkipped, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { User } from '../../../features/authentication/models/auth.models';
 import { AuthService } from '../../../features/authentication/services/auth.service';
@@ -10,8 +10,6 @@ interface MenuLink {
   description: string;
   icon: string;
   route: string;
-  /** Section of the page to scroll to. */
-  fragment?: string;
   /** Number shown instead of the icon, for links that are steps. */
   step?: number;
 }
@@ -40,7 +38,7 @@ export class Menu implements OnInit {
       id: 'ser-lov',
       label: 'Quiero ser LOV',
       links: [
-        { step: 1, label: 'Adquiere tu SIM', description: 'Pídela en línea y recíbela en casa', icon: 'shopping_bag', route: '/', fragment: 'get-sim' },
+        { step: 1, label: 'Adquiere tu SIM', description: 'Pídela en línea y recíbela en casa', icon: 'shopping_bag', route: '/comprar-sim' },
         { step: 2, label: 'Activar SIM', description: 'Actívala en segundos', icon: 'sim_card', route: '/activar-sim' },
         { step: 3, label: 'Portabilidad', description: 'Trae tu número a LOV', icon: 'sync_alt', route: '/portabilidad' },
       ]
@@ -81,6 +79,11 @@ export class Menu implements OnInit {
         this.closeMobileMenu();
       });
 
+    // Tapping the page they're already on (the app's bottom bar) also closes the menu.
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationSkipped))
+      .subscribe(() => this.closeMobileMenu());
+
     this.authService.user$.subscribe(user => {
       this.user = user;
     });
@@ -100,7 +103,7 @@ export class Menu implements OnInit {
 
   isSectionActive(section: MenuSection): boolean {
     const path = this.currentRoute().split(/[?#]/)[0];
-    return section.links.some(link => !link.fragment && (path === link.route || path.startsWith(link.route + '/')));
+    return section.links.some(link => path === link.route || path.startsWith(link.route + '/'));
   }
 
   /** The desktop panel stays open while a link in it has the focus: let go of it after choosing one. */
@@ -115,6 +118,16 @@ export class Menu implements OnInit {
   closeMobileMenu(): void {
     this.setMobileOpen(false);
     this.openSection.set(null);
+  }
+
+  /** "Quiero ser LOV" on phones: the menu, already open on its steps. */
+  toggleJoin(): void {
+    if (this.mobileOpen() && this.openSection() === 'ser-lov') {
+      this.closeMobileMenu();
+    } else {
+      this.setMobileOpen(true);
+      this.openSection.set('ser-lov');
+    }
   }
 
   toggleSection(id: MenuSection['id']): void {

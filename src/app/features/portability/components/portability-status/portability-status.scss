@@ -13,6 +13,7 @@
     gap: 16px;
     padding: 22px 24px;
     border-radius: 20px;
+    text-align: left;
     border: 1.5px solid #DCE6FA;
     background: #fff;
     box-shadow: 0 10px 26px rgba(#052B6C, 0.08);
@@ -77,6 +78,10 @@
 
 .result__message {
     color: #4A5068;
+}
+
+.result__retry {
+    margin-top: 16px;
 }
 
 @keyframes fadeSlideIn {
