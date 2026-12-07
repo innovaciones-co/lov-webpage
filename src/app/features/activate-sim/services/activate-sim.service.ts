@@ -97,7 +97,7 @@ export class ActivateSimService {
         const firstUrl = `${this.gatewayUrl}/api/customers/${customerId}/address`;
         const firstBody = {
             country: personalData.country,
-            state: personalData.state,
+            // No state (departamento): TransUnion doesn't bring it and the CRM doesn't require it.
             city: personalData.city,
             line1: personalData.address
         };

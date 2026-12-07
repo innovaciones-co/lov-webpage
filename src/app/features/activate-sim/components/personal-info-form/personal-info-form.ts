@@ -1,7 +1,6 @@
 import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { COLOMBIA_STATES } from '../../../../core/constants/colombia-states';
 import { ErrorCard } from "../../../../shared/components/error-card/error-card";
 import { CheckboxComponent } from "../../../../shared/components/form-fields/checkbox/checkbox";
 import { InputTextComponent } from '../../../../shared/components/form-fields/input-text/input-text';
@@ -15,7 +14,6 @@ export interface PersonalInfoFormData {
   email: string;
   phoneNumber: string;
   country: string;
-  state: string;
   city: string;
   address: string;
   addressOptional: string;
@@ -57,7 +55,6 @@ export class PersonalInfoForm {
       email: new FormControl('', [Validators.required, Validators.email]),
       phoneNumber: new FormControl('', [Validators.required, Validators.pattern('^[0-9]{10}$')]),
       country: new FormControl('', Validators.required),
-      state: new FormControl('', Validators.required),
       city: new FormControl('', Validators.required),
       address: new FormControl('', Validators.required),
       addressOptional: new FormControl(''),
@@ -69,8 +66,6 @@ export class PersonalInfoForm {
     { label: 'Colombia', value: 'colombia' },
   ]);
 
-  state = signal(COLOMBIA_STATES);
-
   formSubmit = output<PersonalInfoFormData>();
 
   constructor() {
@@ -78,6 +73,9 @@ export class PersonalInfoForm {
       const validationData = this.activateSimService.getDocumentValidationData()();
 
       if (validationData) {
+        // Name and surname come from TransUnion and stay as they are. Email, phone, city and address
+        // come prefilled but the customer can change them. TransUnion doesn't bring the state
+        // (departamento) and the CRM doesn't require it, so it isn't asked.
         if (validationData.detailsGivenName) {
           this.form().get('name')?.setValue(validationData.detailsGivenName);
           this.form().get('name')?.disable();
@@ -88,20 +86,16 @@ export class PersonalInfoForm {
         }
         if (validationData.contactEmail) {
           this.form().get('email')?.setValue(validationData.contactEmail);
-          this.form().get('email')?.disable();
         }
         if (validationData.contactPhone) {
           this.form().get('phoneNumber')?.setValue(validationData.contactPhone);
-          this.form().get('phoneNumber')?.disable();
         }
         if (validationData.addressCity) {
           const city = validationData.addressCity.split('(')[0].trim();
           this.form().get('city')?.setValue(city);
-          this.form().get('city')?.disable();
         }
         if (validationData.addressLine1) {
           this.form().get('address')?.setValue(validationData.addressLine1);
-          this.form().get('address')?.disable();
         }
         if (validationData.addressCountry === 'Co') {
           this.form().get('country')?.setValue('colombia');
