@@ -11,7 +11,7 @@ import { ProductFactoryService } from '../payments/services/product-factory.serv
 /** What the "your plan expires tomorrow" text message's link shows. */
 interface PlanRenewal {
   firstName: string | null;
-  maskedMsisdn: string;
+  msisdn: string; // 10 digits
   planName: string | null;
   amount: number;
   expiresOn: string; // YYYY-MM-DD
@@ -44,7 +44,13 @@ export class RenewPlan {
   readonly msisdn = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^3\d{9}$/)] });
   readonly form = new FormGroup({ msisdn: this.msisdn });
 
-  readonly lastDigits = computed(() => this.renewal()?.maskedMsisdn.slice(-4) ?? '');
+  readonly lastDigits = computed(() => this.renewal()?.msisdn.slice(-4) ?? '');
+
+  // "300 123 4567"
+  readonly lineNumber = computed(() => {
+    const number = this.renewal()?.msisdn ?? '';
+    return number.length === 10 ? `${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}` : number;
+  });
 
   // "mañana, mar 8 dic", "hoy, lun 7 dic" or "el dom 6 dic" (already expired).
   readonly expiresLabel = computed(() => {

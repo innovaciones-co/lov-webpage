@@ -30,7 +30,7 @@
             </h1>
 
             <dl class="details">
-                <div><dt>Línea</dt><dd>{{ r.maskedMsisdn }}</dd></div>
+                <div><dt>Línea</dt><dd>{{ lineNumber() }}</dd></div>
                 <div><dt>Plan</dt><dd>{{ r.planName }}</dd></div>
                 <div><dt>{{ expired() ? 'Venció' : 'Vence' }}</dt><dd>{{ expiresLabel() }}</dd></div>
                 <div class="details__total"><dt>Valor a pagar</dt><dd>{{ formatCop(r.amount) }}</dd></div>
@@ -38,7 +38,7 @@
 
             <input-text-field label="Confirma tu número LOV" placeholder="3001234567" type="tel"
                 autocomplete="tel-national" [control]="msisdn" [error]="msisdnError()"></input-text-field>
-            <p class="hint">Escribe el número completo de la línea que termina en {{ lastDigits() }}.</p>
+            <p class="hint">Escribe el número de tu línea para confirmar que es la que vas a renovar.</p>
 
             @if (error()) {
             <p class="error" role="alert">{{ error() }}</p>
