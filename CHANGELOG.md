@@ -1,3 +1,10 @@
+## [1.90.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.1...v1.90.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* when activating a SIM, the phone accepts any number and is optional ([1e217ae](https://github.com/innovaciones-co/lov-webpage/commit/1e217aeb1f9f9f084b477877e823f1b2e2a8a815))
+
 ## [1.90.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.0...v1.90.1) (2026-12-07)
 
 
