@@ -1,3 +1,10 @@
+# [1.91.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.2...v1.91.0) (2026-12-07)
+
+
+### Features
+
+* portability step 3 has a "Reenviar NIP" button ([6d1996a](https://github.com/innovaciones-co/lov-webpage/commit/6d1996aae1fa8af2324701624066eecd037bf483))
+
 ## [1.90.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.1...v1.90.2) (2026-12-07)
 
 
