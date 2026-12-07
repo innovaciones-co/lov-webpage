@@ -104,6 +104,8 @@ export class RenewPlan {
       // Same as a recharge from /recargas: the plan's price to that line.
       const product = this.products.createRechargeProduct(confirmed.msisdn, confirmed.amount, confirmed.amount);
       this.payments.selectProduct(product);
+      // The billing data comes from the customer's account: no form to fill in.
+      this.payments.quickBilling.set(true);
       await this.router.navigate(['/pagos'], {
         state: { from: '/recargas', msisdn: confirmed.msisdn, rechargeValue: String(confirmed.amount) }
       });

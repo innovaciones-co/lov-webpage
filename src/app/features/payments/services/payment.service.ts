@@ -18,6 +18,9 @@ export class PaymentService implements OnDestroy {
 
     billingInfo = signal<BillingInfo | undefined>(undefined);
     billingForm = signal<FormGroup | undefined>(undefined);
+    // From the plan renewal link (/renovar): when the customer's data in CYAN fills the billing
+    // form completely, it shows as one line instead of the whole form.
+    quickBilling = signal(false);
     selectedProduct = signal<Product | undefined>(undefined);
     paymentMethod = signal<PaymentMethod | undefined>(undefined);
     selectedCreditCard = signal<PaymentMethodPayload | undefined>(undefined);
@@ -65,6 +68,8 @@ export class PaymentService implements OnDestroy {
 
     selectProduct(product: Product) {
         this.selectedProduct.set(product);
+        // Only the purchase that turns it on afterwards (the plan renewal link) gets the short billing view.
+        this.quickBilling.set(false);
         this.saveSelectedProduct(product);
         console.log('Product selected:', product.getSummaryView());
     }

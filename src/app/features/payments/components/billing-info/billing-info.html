@@ -1,6 +1,18 @@
 <section id="billing-info" class="card">
     <h2 class="card-title">Información de Facturación</h2>
 
+    @if (compact()) {
+    <!-- From the plan renewal link: the customer's own data, no form to fill in. -->
+    @let view = compactView();
+    <div class="billing-compact">
+        <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+        <div class="billing-compact__text">
+            <strong>{{ view.name }}</strong>
+            <span>{{ view.document }} · la factura llega a {{ view.email }}</span>
+        </div>
+        <button type="button" class="billing-compact__edit" (click)="editing.set(true)">Cambiar</button>
+    </div>
+    } @else {
     <form [formGroup]="billingInfoForm" class="billing-form">
         <div class="form-grid">
             <!-- Nombre y Apellido -->
@@ -71,4 +83,5 @@
 
         </div>
     </form>
+    }
 </section>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SubscriptionFacadeService } from '../../../../core/services/subscription-facade.service';
 import { InputTextComponent } from '../../../../shared/components/form-fields/input-text/input-text';
@@ -28,6 +28,23 @@ interface BillingInfoForm {
 })
 export class BillingInfoComponent {
   billingInfoForm: FormGroup<BillingInfoForm>;
+
+  // The customer's data filled every required field, and whether they chose to change it.
+  private readonly prefilledComplete = signal(false);
+  readonly editing = signal(false);
+  // From the plan renewal link: one line instead of the form, unless something is missing.
+  readonly compact = computed(() => this.paymentService.quickBilling() && this.prefilledComplete() && !this.editing());
+
+  /** "Ana Pérez", "documento terminado en 1234", "a***@correo.com". */
+  compactView(): { name: string; document: string; email: string } {
+    const { firstName, lastName, documentNumber, email } = this.billingInfoForm.getRawValue();
+    const [user, domain] = email.split('@');
+    return {
+      name: `${firstName} ${lastName}`.trim(),
+      document: `documento terminado en ${documentNumber.slice(-4)}`,
+      email: domain ? `${user.charAt(0)}***@${domain}` : email
+    };
+  }
 
   documentTypes = signal([
     { label: 'Cédula de Ciudadanía', value: 'CC' },
@@ -83,6 +100,7 @@ export class BillingInfoComponent {
             additionalInfo: customerInfo.additionalInformationPlaceHolder.additionalInformationString || '',
             phone: storedMsisdn
           });
+          this.prefilledComplete.set(this.billingInfoForm.valid);
         }
       });
     });

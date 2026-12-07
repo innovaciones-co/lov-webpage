@@ -11,3 +11,42 @@
         border-top: 1px solid #e5e5e5;
     }
 }
+// From the plan renewal link: the customer's data in one line (see BillingInfoComponent.compact).
+.billing-compact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #EEF4FF;
+    color: #052B6C;
+
+    .material-symbols-outlined {
+        font-size: 24px;
+        color: #066EF1;
+    }
+}
+
+.billing-compact__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+
+    strong {
+        font-size: 1rem;
+    }
+}
+
+.billing-compact__edit {
+    padding: 6px 4px;
+    border: none;
+    background: none;
+    color: #066EF1;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
