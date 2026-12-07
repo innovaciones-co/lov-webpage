@@ -1,3 +1,11 @@
+# [1.92.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.91.0...v1.92.0) (2026-12-07)
+
+
+### Features
+
+* /renovar/<code>, the page in the "your plan expires tomorrow" text message ([3aa234a](https://github.com/innovaciones-co/lov-webpage/commit/3aa234acf9d97a92b91900d3c2d62ac5a2a4fa9a))
+* renewing from the text message, billing shows as one line ([f29bdc2](https://github.com/innovaciones-co/lov-webpage/commit/f29bdc20305339b5f6e91a46abd742646763d5e2))
+
 # [1.91.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.2...v1.91.0) (2026-12-07)
 
 
