@@ -1,0 +1,207 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// LOV logo colors.
+$lov-blue: #066EF1;
+$lov-red: #FF0000;
+$ink: #052B6C;
+$body: #4a4865;
+
+#renew-plan {
+    min-height: 60vh;
+    padding: 2rem 1.25rem 3rem;
+    background:
+        // Brand manual "destello": a soft light flare at the top of every section.
+        radial-gradient(ellipse at 50% -15%, rgba(0, 160, 255, 0.16), transparent 55%),
+        #f7f9fd;
+
+    @include tablet {
+        padding: 3.5rem 2rem 4.5rem;
+    }
+}
+
+.inner {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.loading {
+    margin: 3rem 0;
+    text-align: center;
+    color: $body;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 24px 20px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 1px 2px rgba($ink, 0.04), 0 14px 36px rgba($ink, 0.10);
+
+    @include tablet {
+        padding: 32px;
+    }
+}
+
+.card__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $ink;
+
+    .material-symbols-outlined {
+        color: $lov-blue;
+    }
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $lov-blue;
+
+    .material-symbols-outlined {
+        font-size: 18px;
+    }
+}
+
+.title {
+    margin: 0 0 0.25rem;
+    padding: 0;
+    border: none;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: $ink;
+}
+
+.lead {
+    margin: 0 0 0.5rem;
+    line-height: 1.5;
+    color: $body;
+}
+
+.details {
+    margin: 0 0 0.5rem;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #EEF4FF;
+    color: $body;
+
+    div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 700;
+        color: $ink;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.details__total {
+    margin-top: 6px;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba($ink, 0.12);
+    font-size: 1.15rem;
+
+    dt {
+        font-weight: 700;
+        color: $ink;
+    }
+
+    dd {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: $lov-blue;
+    }
+}
+
+.hint {
+    margin: -0.25rem 0 0.25rem;
+    font-size: 0.85rem;
+    color: #6b6987;
+}
+
+.error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba($lov-red, 0.07);
+    color: #b00000;
+    font-size: 0.92rem;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 999px;
+    background: $lov-blue;
+    color: white;
+    font-family: $font-display;
+    font-size: 1.08rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: #0559C9;
+        color: white;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: progress;
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba($lov-blue, 0.35);
+        outline-offset: 3px;
+    }
+}
+
+.secondary {
+    padding: 10px;
+    text-align: center;
+    font-weight: 700;
+    color: $lov-blue;
+    text-decoration: none;
+}
+
+.secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+    text-align: center;
+    color: #6b6987;
+
+    .material-symbols-outlined {
+        font-size: 16px;
+    }
+}

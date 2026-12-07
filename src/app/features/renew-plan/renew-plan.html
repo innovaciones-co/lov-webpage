@@ -1,0 +1,61 @@
+<section id="renew-plan">
+    <div class="inner">
+        @switch (state()) {
+        @case ('loading') {
+        <p class="loading" role="status">Cargando tu plan…</p>
+        }
+
+        @case ('unavailable') {
+        <div class="card">
+            <h1 class="card__title">
+                <span class="material-symbols-outlined" aria-hidden="true">link_off</span>
+                Este enlace ya no está disponible
+            </h1>
+            <p class="lead">Puede que haya vencido. Igual puedes recargar tu línea o escoger un plan.</p>
+            <a class="cta" routerLink="/recargas">Recargar mi línea</a>
+            <a class="secondary" routerLink="/planes">Ver planes</a>
+        </div>
+        }
+
+        @case ('ready') {
+        @if (renewal(); as r) {
+        <form class="card" [formGroup]="form" (ngSubmit)="pay()">
+            <span class="eyebrow">
+                <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+                Renueva tu plan
+            </span>
+            <h1 class="title">
+                {{ r.firstName ? 'Hola ' + r.firstName + ', tu' : 'Tu' }} plan
+                {{ expired() ? 'venció' : 'vence' }} {{ expiresLabel() }}
+            </h1>
+
+            <dl class="details">
+                <div><dt>Línea</dt><dd>{{ r.maskedMsisdn }}</dd></div>
+                <div><dt>Plan</dt><dd>{{ r.planName }}</dd></div>
+                <div><dt>{{ expired() ? 'Venció' : 'Vence' }}</dt><dd>{{ expiresLabel() }}</dd></div>
+                <div class="details__total"><dt>Valor a pagar</dt><dd>{{ formatCop(r.amount) }}</dd></div>
+            </dl>
+
+            <input-text-field label="Confirma tu número LOV" placeholder="3001234567" type="tel"
+                autocomplete="tel-national" [control]="msisdn" [error]="msisdnError()"></input-text-field>
+            <p class="hint">Escribe el número completo de la línea que termina en {{ lastDigits() }}.</p>
+
+            @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+            }
+
+            <button class="cta" type="submit" [disabled]="sending()">
+                {{ sending() ? 'Un momento…' : 'Pagar ' + formatCop(r.amount) }}
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <p class="secure">
+                <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                Se paga como una recarga del valor de tu plan · tarjeta, PSE o Nequi
+            </p>
+        </form>
+        }
+        }
+        }
+    </div>
+</section>

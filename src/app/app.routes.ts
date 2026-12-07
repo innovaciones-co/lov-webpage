@@ -37,6 +37,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/buy-sim/buy-sim').then(m => m.BuySim)
     },
     {
+        // The link in the "your plan expires tomorrow" text message.
+        path: 'renovar/:token',
+        title: 'Renueva tu plan | LOV Mobile',
+        loadComponent: () => import('./features/renew-plan/renew-plan').then(m => m.RenewPlan)
+    },
+    {
         path: 'telemedicina',
         title: 'Salud al alcance de tu mano | Telemedicina LOV',
         loadComponent: () => import('./features/telemedicine/telemedicine').then(m => m.Telemedicine)
