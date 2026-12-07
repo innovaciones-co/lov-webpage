@@ -1,3 +1,10 @@
+## [1.90.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.90.0...v1.90.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* when activating a SIM, email, phone, city and address can be changed, and the state isn't asked ([9699084](https://github.com/innovaciones-co/lov-webpage/commit/9699084291f165c4241d5b4bd57e1906fdda8688))
+
 # [1.90.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.89.1...v1.90.0) (2026-12-04)
 
 
