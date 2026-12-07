@@ -1,4 +1,4 @@
-import { Component, signal, output, inject, input, effect, computed } from '@angular/core';
+import { Component, signal, output, inject, input, effect, computed, afterNextRender, DestroyRef } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule, AbstractControl, ValidatorFn } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -63,6 +63,13 @@ export class CustomerInformationFormComponent {
 
   isLoading = signal(false);
   submitError = signal<string>('');
+
+  // Resending the NIP: seconds left before it can be asked again, and how the last try went.
+  private static readonly RESEND_WAIT_SECONDS = 60;
+  resendIn = signal(CustomerInformationFormComponent.RESEND_WAIT_SECONDS);
+  isResending = signal(false);
+  resendMessage = signal<{ ok: boolean; text: string } | null>(null);
+  private resendTimer?: ReturnType<typeof setInterval>;
 
   readonly donorNumber = computed(() => {
     const number: string = this.donorData()?.donorNumber ?? '';
@@ -187,6 +194,45 @@ export class CustomerInformationFormComponent {
       const { terms, ...data } = this.form().getRawValue();
       this.draftChange.emit(data as Partial<CustomerInformationData>);
     });
+
+    // The first NIP was sent just before this step: give it a minute before offering another.
+    // Browser only, so the server render doesn't wait on the timer.
+    afterNextRender(() => this.startResendWait());
+    inject(DestroyRef).onDestroy(() => clearInterval(this.resendTimer));
+  }
+
+  private startResendWait(): void {
+    clearInterval(this.resendTimer);
+    this.resendIn.set(CustomerInformationFormComponent.RESEND_WAIT_SECONDS);
+    this.resendTimer = setInterval(() => {
+      this.resendIn.update(seconds => Math.max(seconds - 1, 0));
+      if (this.resendIn() === 0) clearInterval(this.resendTimer);
+    }, 1000);
+  }
+
+  /**
+   * Asks for a new NIP. Same call as step 2: when a NIP was already sent, the gateway uses
+   * CYAN's "resend".
+   */
+  async resendNip(): Promise<void> {
+    if (this.resendIn() > 0 || this.isResending()) return;
+    this.isResending.set(true);
+    this.resendMessage.set(null);
+
+    try {
+      await this.portabilityService.nipRequest(this.donorData(), this.portabilityData().lovNumber);
+      // The old code may no longer work: clear it so they type the new one.
+      this.form().controls.nip.setValue('');
+      this.resendMessage.set({ ok: true, text: `Te enviamos un nuevo NIP al ${this.donorNumber()}.` });
+    } catch (error: any) {
+      const text = error?.status === 429
+        ? 'Ya enviamos varios códigos a este número. Contacta al equipo de soporte para ayudarte.'
+        : 'No pudimos reenviar el NIP. Intenta de nuevo en unos minutos.';
+      this.resendMessage.set({ ok: false, text });
+    } finally {
+      this.isResending.set(false);
+      this.startResendWait();
+    }
   }
 
   chooseSoonest(): void {

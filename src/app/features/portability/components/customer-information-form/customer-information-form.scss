@@ -7,6 +7,46 @@
     font-size: 18px;
 }
 
+.nip-field {
+    margin-bottom: 8px;
+}
+
+.nip-resend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #757A8C;
+}
+
+.nip-resend__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+    border: none;
+    background: none;
+    color: #066EF1;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+        font-size: 18px;
+    }
+
+    &:disabled {
+        color: #757A8C;
+        cursor: default;
+    }
+}
+
+.nip-resend__message {
+    flex-basis: 100%;
+}
+
 .portin-date {
     max-width: 320px;
     margin-top: 14px;

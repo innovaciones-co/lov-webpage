@@ -9,7 +9,7 @@
             </p>
 
             <div>
-                <label class="flow-field" for="nip">
+                <label class="flow-field nip-field" for="nip">
                     <span class="flow-field__label"><span class="material-symbols-outlined" aria-hidden="true">sms</span> Código NIP</span>
                     <input id="nip" class="flow-input flow-input--digits" [class.flow-input--error]="showError('nip')" type="text"
                         inputmode="numeric" autocomplete="one-time-code" placeholder="5 dígitos" maxlength="5"
@@ -24,6 +24,27 @@
                         }
                     </span>
                 </label>
+
+                <!-- Sometimes the SMS doesn't arrive: a new NIP, after a short wait so it isn't asked twice at once. -->
+                <div class="nip-resend" aria-live="polite">
+                    <span>¿No te llegó?</span>
+                    <button type="button" class="nip-resend__button" (click)="resendNip()"
+                        [disabled]="resendIn() > 0 || isResending()">
+                        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+                        @if (isResending()) {
+                        Reenviando...
+                        } @else if (resendIn() > 0) {
+                        Reenviar NIP en {{ resendIn() }} s
+                        } @else {
+                        Reenviar NIP
+                        }
+                    </button>
+                    @if (resendMessage(); as message) {
+                    <span class="nip-resend__message" [class.flow-ok]="message.ok" [class.flow-error]="!message.ok">
+                        {{ message.text }}
+                    </span>
+                    }
+                </div>
 
                 <!-- Most customers want it as soon as possible: that's chosen already; a date is optional. -->
                 <div class="flow-field" role="radiogroup" aria-labelledby="portin-date-label">
