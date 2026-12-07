@@ -42,9 +42,6 @@ export class PersonalInfoForm {
   errorMessages: Record<string, Record<string, string>> = {
     email: {
       email: 'Ingrese un email válido'
-    },
-    phoneNumber: {
-      pattern: 'El teléfono debe tener 10 dígitos numéricos'
     }
   };
 
@@ -53,7 +50,9 @@ export class PersonalInfoForm {
       name: new FormControl('', Validators.required),
       lastName: new FormControl('', Validators.required),
       email: new FormControl('', [Validators.required, Validators.email]),
-      phoneNumber: new FormControl('', [Validators.required, Validators.pattern('^[0-9]{10}$')]),
+      // No format check and not required: TransUnion sometimes brings an old landline, and the
+      // phone isn't sent to the CRM.
+      phoneNumber: new FormControl(''),
       country: new FormControl('', Validators.required),
       city: new FormControl('', Validators.required),
       address: new FormControl('', Validators.required),
