@@ -1,3 +1,10 @@
+# [1.94.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.93.0...v1.94.0) (2026-12-08)
+
+
+### Features
+
+* full-width banner carousel on the home page, with "Pásate a LOV" ([9108d88](https://github.com/innovaciones-co/lov-webpage/commit/9108d8838a265deda7a103ed7a6ff17ef8f1e251))
+
 # [1.93.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.92.0...v1.93.0) (2026-12-07)
 
 
