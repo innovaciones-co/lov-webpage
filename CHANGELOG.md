@@ -1,3 +1,10 @@
+# [1.98.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.97.0...v1.98.0) (2026-12-08)
+
+
+### Features
+
+* the line's renewal page shows the full number ([1318c16](https://github.com/innovaciones-co/lov-webpage/commit/1318c16212945f5bb3648d4dc1771aaf14e2c2a4))
+
 # [1.97.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.96.0...v1.97.0) (2026-12-08)
 
 
