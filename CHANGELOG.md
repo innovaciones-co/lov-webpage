@@ -1,3 +1,10 @@
+## [1.95.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.0...v1.95.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* load the home page on demand so the build fits its size budget ([ea344c0](https://github.com/innovaciones-co/lov-webpage/commit/ea344c08dac1c2544ab21c12dcae2a9761567cea))
+
 # [1.95.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.94.0...v1.95.0) (2026-12-08)
 
 
