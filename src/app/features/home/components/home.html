@@ -1,20 +1,57 @@
-<section class="telemedicine-campaign" aria-label="Telemedicina incluida en tu plan mensual LOV">
-  <div class="telemedicine-campaign__art">
-    <a class="telemedicine-campaign__destination" routerLink="/telemedicina"
-      aria-label="Conoce el beneficio de telemedicina de tu plan mensual LOV">
+<section class="hero-carousel" aria-roledescription="carrusel" aria-label="Novedades LOV Mobile"
+  (mouseenter)="hold(true)" (mouseleave)="hold(false)" (focusin)="hold(true)" (focusout)="hold(false)"
+  (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+  <div class="hero-carousel__stage">
+    <!-- Slide 1: telemedicine campaign -->
+    <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Telemedicina"
+      [class.is-active]="current() === 0" [attr.inert]="current() === 0 ? null : ''">
+      <a class="hero-slide__link" routerLink="/telemedicina"
+        aria-label="Conoce el beneficio de telemedicina de tu plan mensual LOV">
+        <picture>
+          <source media="(max-width: 700px)" srcset="telemedicina/campana-movil-v2.webp" width="1080" height="1350">
+          <img src="telemedicina/campana-web-v3.webp" width="1920" height="873" loading="eager" fetchpriority="high"
+            alt="Tu plan mensual LOV ahora incluye telemedicina general y pediátrica para ti y hasta dos familiares elegibles. Aplican términos y condiciones.">
+        </picture>
+      </a>
+      <!-- Sibling of the slide link so links never nest. -->
+      <a class="hero-slide__spot hero-slide__spot--call" href="tel:+576016462811"
+        aria-label="Llamar a AXA al (601) 646 2811 para solicitar telemedicina"></a>
+    </div>
+
+    <!-- Slide 2: switch to LOV in 4 steps -->
+    <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Pásate a LOV Mobile"
+      [class.is-active]="current() === 1" [attr.inert]="current() === 1 ? null : ''">
       <picture>
-        <source media="(max-width: 420px)" srcset="telemedicina/campana-movil-v2.webp" width="1080" height="1350">
-        <source media="(max-width: 700px)" srcset="telemedicina/campana-cuadrada-v2.webp" width="1080" height="1080">
-        <img src="telemedicina/campana-web-v3.webp" width="1920" height="873" loading="eager" fetchpriority="high"
-          alt="Tu plan mensual LOV ahora incluye telemedicina general y pediátrica para ti y hasta dos familiares elegibles. Aplican términos y condiciones.">
+        <source media="(max-width: 700px)" srcset="banners/pasate-a-lov-movil.jpg" width="1080" height="1350">
+        <img src="banners/pasate-a-lov-web.jpg" width="2000" height="910" loading="lazy"
+          alt="¡Pásate a LOV Mobile! Para cambiarte con nosotros solo necesitas 4 pasos: 1. Tener una SIM LOV, 2. Activar la SIM, 3. Traer tu número, 4. Tener un plan.">
       </picture>
-    </a>
-    <a class="telemedicine-campaign__call" href="tel:+576016462811"
-      aria-label="Llamar a AXA al (601) 646 2811 para solicitar telemedicina"></a>
+      <a class="hero-slide__spot hero-slide__spot--step1" routerLink="/comprar-sim" aria-label="Paso 1: adquirir SIM"></a>
+      <a class="hero-slide__spot hero-slide__spot--step2" routerLink="/activar-sim" aria-label="Paso 2: activar SIM"></a>
+      <a class="hero-slide__spot hero-slide__spot--step3" routerLink="/portabilidad" aria-label="Paso 3: conserva tu número"></a>
+      <a class="hero-slide__spot hero-slide__spot--step4" routerLink="/planes" aria-label="Paso 4: ver planes"></a>
+    </div>
+
+    <button type="button" class="hero-carousel__arrow hero-carousel__arrow--prev" (click)="prev()" aria-label="Anterior">
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+    <button type="button" class="hero-carousel__arrow hero-carousel__arrow--next" (click)="next()" aria-label="Siguiente">
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
   </div>
-  <div class="telemedicine-campaign__caption">
-    <span>Un beneficio de tu plan mensual LOV</span>
-    <a routerLink="/telemedicina">Conocer más <span aria-hidden="true">↗</span></a>
+
+  <div class="hero-carousel__bar">
+    <div class="hero-carousel__dots">
+      @for (s of captions; track $index) {
+        <button type="button" class="hero-carousel__dot" [class.is-active]="current() === $index"
+          [attr.aria-current]="current() === $index ? 'true' : null"
+          [attr.aria-label]="'Ver diapositiva ' + ($index + 1) + ': ' + s.name" (click)="go($index)"></button>
+      }
+    </div>
+    <div class="hero-carousel__caption" aria-live="polite">
+      <span>{{ captions[current()].text }}</span>
+      <a [routerLink]="captions[current()].link">{{ captions[current()].cta }} <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
