@@ -9,7 +9,6 @@ import { ResetPassword } from './features/authentication/components/reset-passwo
 import { Dashboard } from './features/dashboard/dashboard';
 import { DeviceLock } from './features/device-lock/device-lock';
 import { Faq } from './features/faq/components/faq';
-import { Home } from './features/home/components/home';
 import { Legals } from './features/legals/legals';
 import { PromoHistory } from './features/legals/promo-history';
 import { PaymentResultComponent } from './features/payments/components/payment-result/payment-result';
@@ -54,7 +53,8 @@ export const routes: Routes = [
     },
     {
         path: '',
-        component: Home
+        // Loaded on demand: keeps the home banners out of every page's initial bundle.
+        loadComponent: () => import('./features/home/components/home').then(m => m.Home)
     },
     {
         path: 'activar-sim',
