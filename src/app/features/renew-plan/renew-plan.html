@@ -19,7 +19,7 @@
 
         @case ('ready') {
         @if (renewal(); as r) {
-        <form class="card" [formGroup]="form" (ngSubmit)="pay()">
+        <div class="card">
             <span class="eyebrow">
                 <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
                 Renueva tu plan
@@ -36,15 +36,11 @@
                 <div class="details__total"><dt>Valor a pagar</dt><dd>{{ formatCop(r.amount) }}</dd></div>
             </dl>
 
-            <input-text-field label="Confirma tu número LOV" placeholder="3001234567" type="tel"
-                autocomplete="tel-national" [control]="msisdn" [error]="msisdnError()"></input-text-field>
-            <p class="hint">Escribe el número de tu línea para confirmar que es la que vas a renovar.</p>
-
             @if (error()) {
             <p class="error" role="alert">{{ error() }}</p>
             }
 
-            <button class="cta" type="submit" [disabled]="sending()">
+            <button class="cta" type="button" (click)="pay()" [disabled]="sending()">
                 {{ sending() ? 'Un momento…' : 'Pagar ' + formatCop(r.amount) }}
                 <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </button>
@@ -53,7 +49,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">lock</span>
                 Se paga como una recarga del valor de tu plan · tarjeta, PSE o Nequi
             </p>
-        </form>
+        </div>
         }
         }
         }

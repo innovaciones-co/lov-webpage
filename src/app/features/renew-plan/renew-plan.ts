@@ -1,10 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, computed, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { InputTextComponent } from '../../shared/components/form-fields/input-text/input-text';
 import { PaymentService } from '../payments/services/payment.service';
 import { ProductFactoryService } from '../payments/services/product-factory.service';
 
@@ -19,12 +17,12 @@ interface PlanRenewal {
 
 /**
  * lov.com.co/renovar/<code>, the link in the text message sent the day before a plan expires:
- * the customer, their line, the plan and the amount to pay. The customer confirms the number
- * and pays it as a recharge of the plan's price.
+ * the customer, their line, the plan and the amount to pay, paid as a recharge of the plan's
+ * price to that line.
  */
 @Component({
   selector: 'app-renew-plan',
-  imports: [ReactiveFormsModule, InputTextComponent, RouterLink],
+  imports: [RouterLink],
   templateUrl: './renew-plan.html',
   styleUrl: './renew-plan.scss'
 })
@@ -40,11 +38,6 @@ export class RenewPlan {
   readonly renewal = signal<PlanRenewal | null>(null);
   readonly sending = signal(false);
   readonly error = signal('');
-
-  readonly msisdn = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^3\d{9}$/)] });
-  readonly form = new FormGroup({ msisdn: this.msisdn });
-
-  readonly lastDigits = computed(() => this.renewal()?.msisdn.slice(-4) ?? '');
 
   // "300 123 4567"
   readonly lineNumber = computed(() => {
@@ -91,21 +84,15 @@ export class RenewPlan {
     return '$' + value.toLocaleString('es-CO');
   }
 
-  msisdnError(): string {
-    if (this.msisdn.hasError('required')) return 'Escribe tu número LOV';
-    if (this.msisdn.hasError('pattern')) return 'Escribe un celular de 10 dígitos';
-    return '';
-  }
-
   async pay(): Promise<void> {
-    this.msisdn.markAsTouched();
-    if (this.msisdn.invalid || this.sending()) return;
+    const renewal = this.renewal();
+    if (!renewal || this.sending()) return;
     this.sending.set(true);
     this.error.set('');
 
     try {
       const confirmed = await firstValueFrom(
-        this.http.post<{ msisdn: string; amount: number }>(`${this.url}/confirm`, { msisdn: this.msisdn.value })
+        this.http.post<{ msisdn: string; amount: number }>(`${this.url}/confirm`, { msisdn: renewal.msisdn })
       );
       // Same as a recharge from /recargas: the plan's price to that line.
       const product = this.products.createRechargeProduct(confirmed.msisdn, confirmed.amount, confirmed.amount);
@@ -117,9 +104,7 @@ export class RenewPlan {
       });
     } catch (error) {
       const status = (error as HttpErrorResponse)?.status;
-      this.error.set(status === 400
-        ? `Ese no es el número de la línea que termina en ${this.lastDigits()}.`
-        : status === 404
+      this.error.set(status === 404
           ? 'Este enlace ya no está disponible.'
           : 'No pudimos continuar. Intenta de nuevo en unos minutos.');
     } finally {
