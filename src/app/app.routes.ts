@@ -36,6 +36,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/buy-sim/buy-sim').then(m => m.BuySim)
     },
     {
+        // The link in CYAN's own expiry message: what the line owes right now.
+        path: 'renovar/linea/:subscriberId',
+        title: 'Renueva tu plan | LOV Mobile',
+        loadComponent: () => import('./features/renew-plan/renew-plan').then(m => m.RenewPlan)
+    },
+    {
         // The link in the "your plan expires tomorrow" text message.
         path: 'renovar/:token',
         title: 'Renueva tu plan | LOV Mobile',

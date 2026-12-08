@@ -6,19 +6,32 @@ import { environment } from '../../../environments/environment';
 import { PaymentService } from '../payments/services/payment.service';
 import { ProductFactoryService } from '../payments/services/product-factory.service';
 
-/** What the "your plan expires tomorrow" text message's link shows. */
+/** What the page shows, from either kind of link. */
 interface PlanRenewal {
   firstName: string | null;
-  msisdn: string; // 10 digits
+  msisdn: string | null; // 10 digits; null on a line's page (only the last 4 are shown)
+  msisdnLast4: string | null;
   planName: string | null;
   amount: number;
   expiresOn: string; // YYYY-MM-DD
+  payer: string | null; // the line renews by itself, paid with this ("tarjeta" or "Nequi")
+}
+
+/** /api/planRenewals/line/<subscriberId> */
+interface LineRenewal {
+  pending: boolean;
+  msisdnLast4: string | null;
+  planName: string | null;
+  amount: number | null;
+  expiresOn: string | null;
+  payer: string | null;
 }
 
 /**
- * lov.com.co/renovar/<code>, the link in the text message sent the day before a plan expires:
- * the customer, their line, the plan and the amount to pay, paid as a recharge of the plan's
- * price to that line.
+ * The plan's renewal, paid as a recharge of the plan's price to that line:
+ * - lov.com.co/renovar/<code>: the link in LOV's own text message.
+ * - lov.com.co/renovar/linea/<subscriberId>: the link in CYAN's expiry message. It works out what
+ *   the line owes right now, and says "no tienes pagos pendientes" when it isn't due or is paid.
  */
 @Component({
   selector: 'app-renew-plan',
@@ -31,18 +44,26 @@ export class RenewPlan {
   private readonly router = inject(Router);
   private readonly payments = inject(PaymentService);
   private readonly products = inject(ProductFactoryService);
-  private readonly token = inject(ActivatedRoute).snapshot.paramMap.get('token') ?? '';
-  private readonly url = `${environment.apiUrl}/planRenewals/${encodeURIComponent(this.token)}`;
+  private readonly params = inject(ActivatedRoute).snapshot.paramMap;
+  private readonly subscriberId = this.params.get('subscriberId');
+  private readonly url = this.subscriberId
+    ? `${environment.apiUrl}/planRenewals/line/${encodeURIComponent(this.subscriberId)}`
+    : `${environment.apiUrl}/planRenewals/${encodeURIComponent(this.params.get('token') ?? '')}`;
 
-  readonly state = signal<'loading' | 'ready' | 'unavailable'>('loading');
+  /** The line's page (CYAN's link), rather than LOV's own message. */
+  readonly byLine = this.subscriberId !== null;
+
+  readonly state = signal<'loading' | 'ready' | 'none' | 'unavailable'>('loading');
   readonly renewal = signal<PlanRenewal | null>(null);
   readonly sending = signal(false);
   readonly error = signal('');
 
-  // "300 123 4567"
+  // "300 123 4567", or "*** *** 4567" on a line's page.
   readonly lineNumber = computed(() => {
-    const number = this.renewal()?.msisdn ?? '';
-    return number.length === 10 ? `${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}` : number;
+    const renewal = this.renewal();
+    const number = renewal?.msisdn ?? '';
+    if (number.length === 10) return `${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}`;
+    return renewal?.msisdnLast4 ? `*** *** ${renewal.msisdnLast4}` : number;
   });
 
   // "mañana, mar 8 dic", "hoy, lun 7 dic" or "el dom 6 dic" (already expired).
@@ -67,13 +88,26 @@ export class RenewPlan {
   });
 
   constructor() {
-    // Browser only: the code is the customer's, nothing to render ahead of time.
+    // Browser only: the link is the customer's, nothing to render ahead of time.
     afterNextRender(() => this.load());
   }
 
   private async load(): Promise<void> {
     try {
-      this.renewal.set(await firstValueFrom(this.http.get<PlanRenewal>(this.url)));
+      if (this.byLine) {
+        const line = await firstValueFrom(this.http.get<LineRenewal>(this.url));
+        if (!line.pending || line.amount === null || line.expiresOn === null) {
+          this.state.set('none');
+          return;
+        }
+        this.renewal.set({
+          firstName: null, msisdn: null, msisdnLast4: line.msisdnLast4, planName: line.planName,
+          amount: line.amount, expiresOn: line.expiresOn, payer: line.payer
+        });
+      } else {
+        const renewal = await firstValueFrom(this.http.get<PlanRenewal>(this.url));
+        this.renewal.set({ ...renewal, msisdnLast4: null, payer: null });
+      }
       this.state.set('ready');
     } catch {
       this.state.set('unavailable');
@@ -91,9 +125,9 @@ export class RenewPlan {
     this.error.set('');
 
     try {
-      const confirmed = await firstValueFrom(
-        this.http.post<{ msisdn: string; amount: number }>(`${this.url}/confirm`, { msisdn: renewal.msisdn })
-      );
+      const confirmed = await firstValueFrom(this.byLine
+        ? this.http.post<{ msisdn: string; amount: number }>(`${this.url}/pay`, {})
+        : this.http.post<{ msisdn: string; amount: number }>(`${this.url}/confirm`, { msisdn: renewal.msisdn }));
       // Same as a recharge from /recargas: the plan's price to that line.
       const product = this.products.createRechargeProduct(confirmed.msisdn, confirmed.amount, confirmed.amount);
       this.payments.selectProduct(product);
@@ -104,6 +138,10 @@ export class RenewPlan {
       });
     } catch (error) {
       const status = (error as HttpErrorResponse)?.status;
+      if (status === 404 && this.byLine) {
+        this.state.set('none');
+        return;
+      }
       this.error.set(status === 404
           ? 'Este enlace ya no está disponible.'
           : 'No pudimos continuar. Intenta de nuevo en unos minutos.');

@@ -5,13 +5,28 @@
         <p class="loading" role="status">Cargando tu plan…</p>
         }
 
+        @case ('none') {
+        <div class="card">
+            <h1 class="card__title">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                No tienes pagos pendientes
+            </h1>
+            <p class="lead">Tu plan está al día. Si quieres, puedes recargar tu línea o escoger otro plan.</p>
+            <a class="cta" routerLink="/recargas">Recargar mi línea</a>
+            <a class="secondary" routerLink="/planes">Ver planes</a>
+        </div>
+        }
+
         @case ('unavailable') {
         <div class="card">
             <h1 class="card__title">
                 <span class="material-symbols-outlined" aria-hidden="true">link_off</span>
-                Este enlace ya no está disponible
+                {{ byLine ? 'No pudimos consultar tu plan' : 'Este enlace ya no está disponible' }}
             </h1>
-            <p class="lead">Puede que haya vencido. Igual puedes recargar tu línea o escoger un plan.</p>
+            <p class="lead">
+                {{ byLine ? 'Intenta de nuevo en unos minutos.' : 'Puede que haya vencido.' }}
+                Igual puedes recargar tu línea o escoger un plan.
+            </p>
             <a class="cta" routerLink="/recargas">Recargar mi línea</a>
             <a class="secondary" routerLink="/planes">Ver planes</a>
         </div>
@@ -35,6 +50,14 @@
                 <div><dt>{{ expired() ? 'Venció' : 'Vence' }}</dt><dd>{{ expiresLabel() }}</dd></div>
                 <div class="details__total"><dt>Valor a pagar</dt><dd>{{ formatCop(r.amount) }}</dd></div>
             </dl>
+
+            @if (r.payer) {
+            <p class="note">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                Tu plan se renueva solo: si no pagas aquí, se cobra{{ expired() ? '' : ' ' + expiresLabel() }} a tu {{ r.payer }}.
+                Si prefieres, recarga ahora y la renovación se paga con tu saldo.
+            </p>
+            }
 
             @if (error()) {
             <p class="error" role="alert">{{ error() }}</p>
