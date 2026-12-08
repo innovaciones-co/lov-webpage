@@ -18,8 +18,8 @@ const SLIDE_MS = 7000;
 export class Home {
   /** One entry per banner, in the same order as the slides in the template. */
   readonly captions = [
-    { name: 'Telemedicina', text: 'Un beneficio de tu plan mensual LOV', cta: 'Conocer más', link: '/telemedicina' },
     { name: 'Pásate a LOV Mobile', text: 'Cámbiate a LOV en 4 pasos y conserva tu número', cta: 'Empezar', link: '/portabilidad' },
+    { name: 'Telemedicina', text: 'Un beneficio de tu plan mensual LOV', cta: 'Conocer más', link: '/telemedicina' },
   ];
   readonly current = signal(0);
 
