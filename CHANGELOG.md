@@ -1,3 +1,10 @@
+# [1.95.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.94.0...v1.95.0) (2026-12-08)
+
+
+### Features
+
+* "Pásate a LOV" is the first banner on the home page ([e731ea1](https://github.com/innovaciones-co/lov-webpage/commit/e731ea153ae91db1de189d8c0ab223f07803ff6e))
+
 # [1.94.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.93.0...v1.94.0) (2026-12-08)
 
 
