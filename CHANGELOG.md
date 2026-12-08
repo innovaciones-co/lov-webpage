@@ -1,3 +1,10 @@
+## [1.95.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.1...v1.95.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* new mobile artwork for the "Pásate a LOV" banner ([344e11e](https://github.com/innovaciones-co/lov-webpage/commit/344e11ee245a19b71f8c59cae7ab5f66d785cf07))
+
 ## [1.95.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.0...v1.95.1) (2026-12-08)
 
 
