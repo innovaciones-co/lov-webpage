@@ -1,3 +1,10 @@
+# [1.96.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.2...v1.96.0) (2026-12-08)
+
+
+### Features
+
+* the renewal page pays without asking to confirm the number ([0d2a46f](https://github.com/innovaciones-co/lov-webpage/commit/0d2a46f72fbb0d834583a9403e05b1af75947279))
+
 ## [1.95.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.1...v1.95.2) (2026-12-08)
 
 
