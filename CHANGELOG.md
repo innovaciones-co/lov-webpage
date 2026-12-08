@@ -1,3 +1,10 @@
+# [1.97.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.96.0...v1.97.0) (2026-12-08)
+
+
+### Features
+
+* lov.com.co/renovar/linea/<subscriberId> shows what the line owes now ([4914616](https://github.com/innovaciones-co/lov-webpage/commit/491461622964e5f17917babf2819e3da4002acfc))
+
 # [1.96.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.95.2...v1.96.0) (2026-12-08)
 
 
