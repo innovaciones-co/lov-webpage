@@ -9,8 +9,7 @@ import { ProductFactoryService } from '../payments/services/product-factory.serv
 /** What the page shows, from either kind of link. */
 interface PlanRenewal {
   firstName: string | null;
-  msisdn: string | null; // 10 digits; null on a line's page (only the last 4 are shown)
-  msisdnLast4: string | null;
+  msisdn: string; // 10 digits
   planName: string | null;
   amount: number;
   expiresOn: string; // YYYY-MM-DD
@@ -20,7 +19,7 @@ interface PlanRenewal {
 /** /api/planRenewals/line/<subscriberId> */
 interface LineRenewal {
   pending: boolean;
-  msisdnLast4: string | null;
+  msisdn: string | null;
   planName: string | null;
   amount: number | null;
   expiresOn: string | null;
@@ -58,12 +57,10 @@ export class RenewPlan {
   readonly sending = signal(false);
   readonly error = signal('');
 
-  // "300 123 4567", or "*** *** 4567" on a line's page.
+  // "300 123 4567"
   readonly lineNumber = computed(() => {
-    const renewal = this.renewal();
-    const number = renewal?.msisdn ?? '';
-    if (number.length === 10) return `${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}`;
-    return renewal?.msisdnLast4 ? `*** *** ${renewal.msisdnLast4}` : number;
+    const number = this.renewal()?.msisdn ?? '';
+    return number.length === 10 ? `${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}` : number;
   });
 
   // "mañana, mar 8 dic", "hoy, lun 7 dic" or "el dom 6 dic" (already expired).
@@ -96,17 +93,17 @@ export class RenewPlan {
     try {
       if (this.byLine) {
         const line = await firstValueFrom(this.http.get<LineRenewal>(this.url));
-        if (!line.pending || line.amount === null || line.expiresOn === null) {
+        if (!line.pending || line.msisdn === null || line.amount === null || line.expiresOn === null) {
           this.state.set('none');
           return;
         }
         this.renewal.set({
-          firstName: null, msisdn: null, msisdnLast4: line.msisdnLast4, planName: line.planName,
+          firstName: null, msisdn: line.msisdn, planName: line.planName,
           amount: line.amount, expiresOn: line.expiresOn, payer: line.payer
         });
       } else {
         const renewal = await firstValueFrom(this.http.get<PlanRenewal>(this.url));
-        this.renewal.set({ ...renewal, msisdnLast4: null, payer: null });
+        this.renewal.set({ ...renewal, payer: null });
       }
       this.state.set('ready');
     } catch {
