@@ -7,21 +7,21 @@
         <label class="field" for="iccid-suffix">
             <span class="field__label"><span class="field__tag">A</span> Serial de la SIM</span>
             <span class="serial" [class.serial--error]="showError('suffix')">
-                <span class="serial__prefix" title="Esta parte es igual en todas las SIM LOV">
+                <span class="serial__prefix" title="Esta parte es igual en todas las SIM LOV (en las eSIM va 30 en lugar de 77)">
                     <span class="material-symbols-outlined" aria-hidden="true">lock</span>
                     {{ prefix }}
                 </span>
                 <input id="iccid-suffix" class="serial__input" type="text" inputmode="numeric"
-                    autocomplete="off" placeholder="______" [attr.maxlength]="suffixLength + prefix.length"
+                    autocomplete="off" placeholder="______" [attr.maxlength]="suffixLength + prefixLength"
                     [value]="form().controls.suffix.value" (input)="onDigits('suffix', $any($event.target), suffixLength)"
                     (blur)="form().controls.suffix.markAsTouched()" [disabled]="hideButton()"
                     aria-describedby="iccid-help">
             </span>
             <span class="field__help" id="iccid-help">
                 @if (showError('suffix')) {
-                <span class="field__error">Escribe los {{ suffixLength }} dígitos que van después de {{ prefix }}.</span>
+                <span class="field__error">Escribe los últimos {{ suffixLength }} dígitos del serial.</span>
                 } @else {
-                <span>Escribe solo los <strong>últimos {{ suffixLength }} dígitos</strong> del serial</span>
+                <span>Escribe solo los <strong>últimos {{ suffixLength }} dígitos</strong> del serial (SIM o eSIM)</span>
                 <span class="count">{{ suffixCount() }} de {{ suffixLength }}</span>
                 }
             </span>

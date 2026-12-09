@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Modal } from "../../../../shared/components/modal/modal";
-import { ICCID_PREFIX } from '../../../activate-sim/components/iccid-validation-form/iccid-validation-form';
+import { ICCID_PREFIX_SHOWN } from '../../../activate-sim/components/iccid-validation-form/iccid-validation-form';
 import { PortabilityService } from '../../services/portability.service';
 
 export interface PortabilityInformationData {
@@ -34,7 +34,7 @@ export class PortabilityInformation {
   readonly lovSuffixLength = LOV_SUFFIX_LENGTH;
   readonly iccidDigitsLength = ICCID_DIGITS_LENGTH;
   // The serial's start, shown on the card guide; the barcode's last digits are the serial's.
-  readonly serialStart = ICCID_PREFIX + '#';
+  readonly serialStart = ICCID_PREFIX_SHOWN + '#';
 
   // What the customer already entered, when they come back to this step.
   initial = input<PortabilityInformationData | null>(null);

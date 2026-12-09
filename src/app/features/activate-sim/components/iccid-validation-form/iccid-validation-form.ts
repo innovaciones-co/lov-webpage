@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Observable, catchError, map, throwError } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ErrorCard } from '../../../../shared/components/error-card/error-card';
@@ -9,8 +10,12 @@ export interface IccidValidationFormData {
   puk: string;
 }
 
-// Every LOV SIM serial (ICCID) starts with these 13 digits; the customer only types the last 6.
-export const ICCID_PREFIX = '8957777200231';
+// A LOV SIM serial (ICCID) starts with 13 fixed digits; the customer only types the last 6.
+// eSIMs have 30 where physical SIMs have 77 (LOV changed it so iPhones work, a network thing),
+// so both starts are tried; the PUK makes sure only the customer's own SIM matches.
+export const ICCID_PREFIXES = ['8957777200231', '8957730200231'];
+// How the fixed part is shown: the two digits that differ are left out.
+export const ICCID_PREFIX_SHOWN = '89577··200231';
 const SUFFIX_LENGTH = 6;
 const PUK_LENGTH = 8;
 
@@ -25,7 +30,8 @@ export class IccidValidationForm {
 
   private activateSimService = inject(ActivateSimService);
 
-  readonly prefix = ICCID_PREFIX;
+  readonly prefix = ICCID_PREFIX_SHOWN;
+  readonly prefixLength = ICCID_PREFIXES[0].length;
   readonly suffixLength = SUFFIX_LENGTH;
   readonly pukLength = PUK_LENGTH;
 
@@ -60,9 +66,10 @@ export class IccidValidationForm {
   // Digits only, cut to the field's length, as the customer types or pastes.
   onDigits(control: 'suffix' | 'puk', input: HTMLInputElement, max: number): void {
     let digits = input.value.replace(/[^0-9]/g, '');
-    // Pasting the whole serial: keep what comes after the fixed prefix.
-    if (control === 'suffix' && digits.startsWith(this.prefix) && digits.length > max) {
-      digits = digits.slice(this.prefix.length);
+    // Pasting the whole serial (SIM or eSIM): keep what comes after the fixed part.
+    const start = ICCID_PREFIXES.find(prefix => digits.startsWith(prefix));
+    if (control === 'suffix' && start && digits.length > max) {
+      digits = digits.slice(start.length);
     }
     digits = digits.slice(0, max);
     // Written back to the field too: a typed letter wouldn't change the model, so it would stay visible.
@@ -75,23 +82,33 @@ export class IccidValidationForm {
     return field.invalid && field.touched;
   }
 
+  // The SIM's serial with each fixed start in turn (SIM, then eSIM). If none matches, the
+  // error from the first one, the usual SIM.
+  private validateAnyPrefix(suffix: string, puk: string, index = 0): Observable<{ iccid: string; response: any }> {
+    const iccid = ICCID_PREFIXES[index] + suffix;
+    return this.activateSimService.validateIccid(iccid, puk).pipe(
+      map(response => ({ iccid, response })),
+      catchError(error => index + 1 < ICCID_PREFIXES.length
+        ? this.validateAnyPrefix(suffix, puk, index + 1).pipe(catchError(() => throwError(() => error)))
+        : throwError(() => error))
+    );
+  }
+
   onSubmit(): void {
     this.form().markAllAsTouched();
     if (this.form().invalid) return;
 
-    const formData: IccidValidationFormData = {
-      iccid: this.prefix + this.form().value.suffix,
-      puk: this.form().value.puk ?? '',
-    };
+    const suffix = this.form().value.suffix ?? '';
+    const puk = this.form().value.puk ?? '';
     this.isLoading.set(true);
     this.validationError.set('');
 
-    this.activateSimService.validateIccid(formData.iccid, formData.puk).subscribe({
-      next: (response) => {
+    this.validateAnyPrefix(suffix, puk).subscribe({
+      next: ({ iccid, response }) => {
         this.isLoading.set(false);
         if (response?.payload?.subscriptions?.[0]?.state === 'INSTALLED') {
           this.activateSimService.setIccidValidationData(response);
-          this.formSubmit.emit(formData);
+          this.formSubmit.emit({ iccid, puk });
         } else {
           this.validationError.set('Parece que esta SIM ya ha sido activada. Por favor verifica el serial y el código PUK de tu SIM. Si tienes dudas, contáctanos.');
         }
