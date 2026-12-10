@@ -1,3 +1,10 @@
+## [1.98.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.98.0...v1.98.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* CYAN's expiry link carries the line's number ([2ed7fc6](https://github.com/innovaciones-co/lov-webpage/commit/2ed7fc64e725f62fe223eed2c2b1836964734d4b))
+
 # [1.98.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.97.0...v1.98.0) (2026-12-08)
 
 
