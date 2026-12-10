@@ -1,3 +1,10 @@
+## [1.99.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.0...v1.99.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* the telemedicine page drops the campaign banner ([6d0e41d](https://github.com/innovaciones-co/lov-webpage/commit/6d0e41dd85e990da99dad53a08cce415b0b24620))
+
 # [1.99.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.98.1...v1.99.0) (2026-12-10)
 
 
