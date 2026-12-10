@@ -16,7 +16,7 @@ interface PlanRenewal {
   payer: string | null; // the line renews by itself, paid with this ("tarjeta" or "Nequi")
 }
 
-/** /api/planRenewals/line/<subscriberId> */
+/** /api/planRenewals/line/<line: number or subscriber id> */
 interface LineRenewal {
   pending: boolean;
   msisdn: string | null;
@@ -29,7 +29,7 @@ interface LineRenewal {
 /**
  * The plan's renewal, paid as a recharge of the plan's price to that line:
  * - lov.com.co/renovar/<code>: the link in LOV's own text message.
- * - lov.com.co/renovar/linea/<subscriberId>: the link in CYAN's expiry message. It works out what
+ * - lov.com.co/renovar/linea/<number>: the link in CYAN's expiry message. It works out what
  *   the line owes right now, and says "no tienes pagos pendientes" when it isn't due or is paid.
  */
 @Component({
@@ -44,13 +44,13 @@ export class RenewPlan {
   private readonly payments = inject(PaymentService);
   private readonly products = inject(ProductFactoryService);
   private readonly params = inject(ActivatedRoute).snapshot.paramMap;
-  private readonly subscriberId = this.params.get('subscriberId');
-  private readonly url = this.subscriberId
-    ? `${environment.apiUrl}/planRenewals/line/${encodeURIComponent(this.subscriberId)}`
+  private readonly line = this.params.get('line');
+  private readonly url = this.line
+    ? `${environment.apiUrl}/planRenewals/line/${encodeURIComponent(this.line)}`
     : `${environment.apiUrl}/planRenewals/${encodeURIComponent(this.params.get('token') ?? '')}`;
 
   /** The line's page (CYAN's link), rather than LOV's own message. */
-  readonly byLine = this.subscriberId !== null;
+  readonly byLine = this.line !== null;
 
   readonly state = signal<'loading' | 'ready' | 'none' | 'unavailable'>('loading');
   readonly renewal = signal<PlanRenewal | null>(null);

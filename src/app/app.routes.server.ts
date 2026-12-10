@@ -11,7 +11,7 @@ export const serverRoutes: ServerRoute[] = [
   },
   {
     // The link in CYAN's expiry message: one per line.
-    path: 'renovar/linea/:subscriberId',
+    path: 'renovar/linea/:line',
     renderMode: RenderMode.Client
   },
   {

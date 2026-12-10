@@ -37,7 +37,7 @@ export const routes: Routes = [
     },
     {
         // The link in CYAN's own expiry message: what the line owes right now.
-        path: 'renovar/linea/:subscriberId',
+        path: 'renovar/linea/:line',
         title: 'Renueva tu plan | LOV Mobile',
         loadComponent: () => import('./features/renew-plan/renew-plan').then(m => m.RenewPlan)
     },
