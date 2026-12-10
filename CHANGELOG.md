@@ -1,3 +1,10 @@
+## [1.99.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.1...v1.99.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* plan cards are dark gray instead of black ([7f95d23](https://github.com/innovaciones-co/lov-webpage/commit/7f95d2391a56362b7aa46286fe08cd9573c187ad))
+
 ## [1.99.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.0...v1.99.1) (2026-12-10)
 
 
