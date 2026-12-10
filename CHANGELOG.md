@@ -1,3 +1,10 @@
+# [1.99.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.98.1...v1.99.0) (2026-12-10)
+
+
+### Features
+
+* new telemedicine banner and a gray panel behind the plans ([5cec3c2](https://github.com/innovaciones-co/lov-webpage/commit/5cec3c22bd9396ab69f55d4967ead06d246f8918))
+
 ## [1.98.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.98.0...v1.98.1) (2026-12-10)
 
 
