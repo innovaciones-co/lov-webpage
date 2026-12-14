@@ -36,6 +36,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/buy-sim/buy-sim').then(m => m.BuySim)
     },
     {
+        // The eSIM buyer's page: payment, activation, QR and port-in. A random token per purchase.
+        path: 'comprar-sim/esim/:token',
+        title: 'Tu eSIM | LOV Mobile',
+        loadComponent: () => import('./features/buy-sim/esim-status/esim-status').then(m => m.EsimStatus)
+    },
+    {
         // The link in CYAN's own expiry message: what the line owes right now.
         path: 'renovar/linea/:line',
         title: 'Renueva tu plan | LOV Mobile',

@@ -2,21 +2,22 @@ import { DOCUMENT } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, map, switchMap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { InputTextComponent } from '../../shared/components/form-fields/input-text/input-text';
 import { JoinSteps } from '../../shared/components/join-steps/join-steps';
 import PaymentMethod from '../payments/models/payment-method.model';
 import { PaymentService } from '../payments/services/payment.service';
+import { EsimForm } from './esim-form/esim-form';
 
 const text = (...validators: typeof Validators.required[]) =>
   new FormControl('', { nonNullable: true, validators: [Validators.required, ...validators] });
 
-/** What the SIM brings, where to ship it and how to pay the delivery. */
+/** A physical SIM (what it brings, where to ship it, the delivery) or an eSIM with its plan. */
 @Component({
   selector: 'app-buy-sim',
-  imports: [ReactiveFormsModule, InputTextComponent, JoinSteps],
+  imports: [ReactiveFormsModule, InputTextComponent, JoinSteps, EsimForm],
   templateUrl: './buy-sim.html',
   styleUrl: './buy-sim.scss'
 })
@@ -25,6 +26,10 @@ export class BuySim {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly payments = inject(PaymentService);
+  private readonly route = inject(ActivatedRoute);
+
+  // /comprar-sim?tipo=esim opens the eSIM.
+  readonly kind = signal<'sim' | 'esim'>(this.route.snapshot.queryParamMap.get('tipo') === 'esim' ? 'esim' : 'sim');
 
   readonly PaymentMethod = PaymentMethod;
   readonly nequiAvailable = this.payments.nequiAvailable;
@@ -43,6 +48,11 @@ export class BuySim {
 
   constructor() {
     afterNextRender(() => this.payments.checkNequiAvailability());
+  }
+
+  choose(kind: 'sim' | 'esim') {
+    this.kind.set(kind);
+    void this.router.navigate([], { queryParams: { tipo: kind === 'esim' ? 'esim' : null }, replaceUrl: true });
   }
 
   selectNequi() {

@@ -1,5 +1,43 @@
 <section id="buy-sim">
+    <div class="kinds" role="radiogroup" aria-label="Tipo de SIM">
+        <button type="button" class="kind" role="radio" [attr.aria-checked]="kind() === 'sim'" [class.kind--on]="kind() === 'sim'" (click)="choose('sim')">
+            <span class="material-symbols-outlined" aria-hidden="true">sim_card</span>
+            <span><strong>SIM física</strong> Te la enviamos a tu casa</span>
+        </button>
+        <button type="button" class="kind" role="radio" [attr.aria-checked]="kind() === 'esim'" [class.kind--on]="kind() === 'esim'" (click)="choose('esim')">
+            <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+            <span><strong>eSIM (virtual)</strong> La instalas con un QR, sin esperar envío</span>
+            <span class="kind__new">Nuevo</span>
+        </button>
+    </div>
+
     <div class="inner">
+        @if (kind() === 'esim') {
+        <div class="info">
+            <span class="info__esim" aria-hidden="true"><span class="material-symbols-outlined">qr_code_2</span></span>
+
+            <h1 class="title">Tu eSIM LOV <span class="title__accent">vale $0</span></h1>
+            <p class="lead">Viene con tu plan y la activas en minutos: te llega un código QR al correo.</p>
+
+            <h2 class="info__subtitle">Así funciona</h2>
+            <ul class="benefits">
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                    <span><strong>Validamos tu documento</strong> y pagas tu plan</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">qr_code_scanner</span>
+                    <span><strong>Escaneas el QR</strong> desde tu celular y quedas conectado</span>
+                </li>
+                <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                    <span>¿Traes tu número? <strong>Pides el NIP</strong> y solicitas la portabilidad desde la misma página</span>
+                </li>
+            </ul>
+        </div>
+
+        <app-esim-form />
+        } @else {
         <div class="info">
             <img class="info__img" src="sim-lov-front.png" width="840" height="537" alt="SIM card LOV">
 
@@ -86,5 +124,6 @@
                 <a href="/docs/politicas_de_tratamiento_de_datos_personales_new.pdf" target="_blank" rel="noopener">tratamiento de tus datos personales</a>.
             </p>
         </form>
+        }
     </div>
 </section>

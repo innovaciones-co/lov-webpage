@@ -10,6 +10,11 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
+    // The eSIM buyer's page: one per purchase.
+    path: 'comprar-sim/esim/:token',
+    renderMode: RenderMode.Client
+  },
+  {
     // The link in CYAN's expiry message: one per line.
     path: 'renovar/linea/:line',
     renderMode: RenderMode.Client

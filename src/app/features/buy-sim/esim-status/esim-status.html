@@ -1,0 +1,100 @@
+<section class="esim-page">
+    <div class="sheet">
+        @if (notFound()) {
+        <span class="sheet__icon sheet__icon--muted material-symbols-outlined" aria-hidden="true">link_off</span>
+        <h1>Este enlace no está disponible</h1>
+        <p>Puede que haya vencido. El código QR de tu eSIM también te llegó al correo.</p>
+        <a class="cta" routerLink="/comprar-sim" [queryParams]="{ tipo: 'esim' }">Comprar una eSIM</a>
+        } @else if (view(); as v) {
+
+        @if (paymentFailed(v)) {
+        <span class="sheet__icon sheet__icon--error material-symbols-outlined" aria-hidden="true">error</span>
+        <h1>Tu pago no se completó</h1>
+        <p>No se hizo ningún cobro por tu eSIM. Puedes intentarlo de nuevo.</p>
+        <a class="cta" routerLink="/comprar-sim" [queryParams]="{ tipo: 'esim' }">Intentar de nuevo</a>
+        } @else if (working(v)) {
+        <span class="spinner" aria-hidden="true"></span>
+        @if (v.status === 'PENDING_PAYMENT') {
+        <h1>Esperando tu pago</h1>
+        <p>{{ nequi ? 'Aprueba el pago en tu app Nequi.' : 'Apenas se apruebe, activamos tu eSIM.' }} Esta página se actualiza sola.</p>
+        } @else {
+        <h1>Estamos activando tu eSIM</h1>
+        <p>Tarda un par de minutos. No cierres esta página: aquí aparece tu código QR.</p>
+        }
+        } @else if (v.status === 'FAILED') {
+        <span class="sheet__icon sheet__icon--error material-symbols-outlined" aria-hidden="true">support_agent</span>
+        <h1>Tu pago está aprobado, pero tu eSIM aún no</h1>
+        <p>Tuvimos un problema activándola. Nuestro equipo ya lo sabe y la activa en las próximas horas; te avisamos a {{ v.email }}.</p>
+        <p>¿Dudas? Escríbenos por WhatsApp o llama al 018000 117888.</p>
+        } @else if (lineReady(v)) {
+        <span class="sheet__icon material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <h1>¡Tu eSIM está lista!</h1>
+        <p class="number">Tu número LOV: <strong>{{ v.msisdn }}</strong></p>
+        @if (v.status === 'PLAN_FAILED') {
+        <p class="note">Estamos terminando de activar tu {{ v.planName }}. Te avisamos apenas esté.</p>
+        }
+
+        @if (v.qrPng) {
+        <figure class="qr">
+            <img [src]="'data:image/png;base64,' + v.qrPng" width="260" height="260" alt="Código QR para instalar tu eSIM LOV">
+            <figcaption>Escanéalo desde el celular donde vas a usar la eSIM. Se puede instalar una sola vez.</figcaption>
+        </figure>
+        } @else {
+        <p class="note">Por seguridad, el código QR ya no se muestra aquí. Lo tienes en tu correo {{ v.email }}.</p>
+        }
+
+        <div class="steps">
+            <h2>Cómo instalarla</h2>
+            <p><strong>iPhone:</strong> Configuración › Celular › Agregar eSIM › Usar código QR.</p>
+            <p><strong>Android:</strong> Ajustes › Conexiones (o Red e Internet) › SIM › Agregar eSIM › Escanear código QR.</p>
+            <p class="small">También te enviamos el QR a {{ v.email }}, por si no puedes escanearlo desde aquí.</p>
+        </div>
+
+        @if (v.portNumber) {
+        <div class="port">
+            <h2><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span> Trae tu número {{ v.portNumber }}</h2>
+
+            @switch (v.portStatus) {
+            @case ('REQUESTED') {
+            <p class="ok">Portabilidad solicitada. Tu número {{ v.portNumber }} pasa a tu eSIM LOV a partir de mañana; mientras tanto usas el {{ v.msisdn }}.</p>
+            <a class="link" routerLink="/portabilidad" [queryParams]="{ tab: 'portability-status' }">Consultar el estado de la portabilidad</a>
+            }
+            @case ('NIP_REQUESTED') {
+            <p>Escribe el NIP que te llegó por mensaje al {{ v.portNumber }}.</p>
+            <label class="field">
+                <span>NIP</span>
+                <input type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="8" [formControl]="nip" placeholder="123456">
+            </label>
+            @if (nip.touched && nip.invalid) { <p class="field-error">Escribe el NIP: solo números.</p> }
+            <button class="cta" type="button" (click)="requestPortIn()" [disabled]="busy()">
+                {{ busy() ? 'Solicitando…' : 'Solicitar portabilidad' }}
+            </button>
+            <button class="link-button" type="button" (click)="requestNip()" [disabled]="busy()">No me llegó, enviar otro NIP</button>
+            }
+            @default {
+            @if (v.portStatus === 'FAILED' && v.portError) {
+            <p class="field-error">La solicitud anterior no pasó ({{ v.portError }}). Pide un NIP nuevo e inténtalo otra vez.</p>
+            }
+            <p>Te enviamos un NIP por mensaje al {{ v.portNumber }} para autorizar el cambio a LOV.</p>
+            <fieldset class="plan-kind">
+                <legend>Tu línea actual es:</legend>
+                <label><input type="radio" value="PREPAID" [formControl]="donorPlan"> Prepago</label>
+                <label><input type="radio" value="POSTPAID" [formControl]="donorPlan"> Pospago</label>
+            </fieldset>
+            @if (donorPlan.touched && donorPlan.invalid) { <p class="field-error">Elige prepago o pospago.</p> }
+            <button class="cta" type="button" (click)="requestNip()" [disabled]="busy()">
+                {{ busy() ? 'Enviando…' : 'Enviarme el NIP' }}
+            </button>
+            }
+            }
+            @if (portMessage()) { <p class="message" role="status">{{ portMessage() }}</p> }
+        </div>
+        }
+        }
+
+        } @else {
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Cargando tu eSIM…</p>
+        }
+    </div>
+</section>

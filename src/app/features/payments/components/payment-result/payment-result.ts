@@ -8,6 +8,7 @@ import { PaymentService } from '../../services/payment.service';
 import { Loading } from "../../../../shared/components/loading/loading";
 import { MsisdnPipe } from "../../../../core/pipes/msisdn.pipe";
 import { NequiWaiting } from "../nequi-waiting/nequi-waiting";
+import { esimTokenKey } from '../../../buy-sim/esim-token';
 
 @Component({
     selector: 'app-payment-result',
@@ -42,9 +43,26 @@ export class PaymentResultComponent {
             return;
         }
 
+        // An eSIM: its own page follows the payment and shows the QR.
+        const esimToken = this.esimToken(this.referenceCode);
+        if (esimToken) {
+            this.order$ = of();
+            void this.router.navigate(['/comprar-sim/esim', esimToken], { replaceUrl: true });
+            return;
+        }
+
         this.order$ = this.paymentService.pullOrderByReferenceCode(this.referenceCode!);
     }
 
+
+    private esimToken(referenceCode: string): string | null {
+        if (!referenceCode.startsWith('ESIM-')) return null;
+        try {
+            return sessionStorage.getItem(esimTokenKey(referenceCode));
+        } catch {
+            return null;
+        }
+    }
 
     // 🔁 Refresh manually
     onCheckStatus(): void {

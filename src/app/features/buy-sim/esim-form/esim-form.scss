@@ -1,0 +1,154 @@
+@use '../buy-form' as *;
+
+.choice {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 0.25rem;
+    padding: 0;
+    border: none;
+
+    legend {
+        margin-bottom: 10px;
+        padding: 0;
+        font-weight: 700;
+        color: $ink;
+    }
+}
+
+.choice__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1.5px solid rgba($ink, 0.16);
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: $body;
+
+    &:has(input:checked) {
+        border-color: $lov-blue;
+        background: rgba($lov-blue, 0.05);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 3px solid rgba($lov-blue, 0.35);
+        outline-offset: 2px;
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: $lov-blue;
+    }
+
+    strong {
+        display: block;
+        font-size: 1rem;
+        color: $ink;
+    }
+
+    .material-symbols-outlined {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba($lov-blue, 0.10);
+        color: $lov-blue;
+    }
+}
+
+.card__subtitle {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border: none;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: $ink;
+}
+
+.hint {
+    margin: -0.15rem 0 0.25rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #6b6987;
+}
+
+.field-error {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #b00000;
+}
+
+.plan-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0.25rem 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba($lov-blue, 0.08), rgba(#6C00BB, 0.06));
+    font-size: 0.88rem;
+    color: $body;
+
+    strong {
+        display: block;
+        font-size: 1rem;
+        color: $ink;
+    }
+
+    span:nth-child(2) {
+        flex: 1;
+    }
+
+    .material-symbols-outlined {
+        color: $lov-blue;
+        font-size: 30px;
+    }
+}
+
+.plan-price {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: $ink;
+    font-variant-numeric: tabular-nums;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: $ink;
+    cursor: pointer;
+
+    input {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin: 1px 0 0;
+        accent-color: $lov-blue;
+    }
+}
+
+.howto {
+    margin: 0 0 0.5rem 28px;
+    font-size: 0.84rem;
+    color: $body;
+
+    summary {
+        color: $lov-blue;
+        cursor: pointer;
+    }
+
+    p {
+        margin: 0.4rem 0 0;
+        line-height: 1.45;
+    }
+}

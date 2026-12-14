@@ -1,0 +1,132 @@
+<form class="card" [formGroup]="form" (ngSubmit)="pay()">
+    <h2 class="card__title">
+        <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+        Tu eSIM LOV
+    </h2>
+
+    <fieldset class="choice">
+        <legend>¿Qué quieres hacer?</legend>
+        <label class="choice__option">
+            <input type="radio" formControlName="kind" value="port">
+            <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+            <span><strong>Pasar mi número a LOV</strong> Conservas tu número de siempre</span>
+        </label>
+        <label class="choice__option">
+            <input type="radio" formControlName="kind" value="new">
+            <span class="material-symbols-outlined" aria-hidden="true">add_call</span>
+            <span><strong>Quiero un número nuevo</strong> Te asignamos uno al activarla</span>
+        </label>
+    </fieldset>
+    @if (form.controls.kind.touched && form.controls.kind.invalid) {
+    <p class="field-error" role="alert">Elige una de las dos opciones.</p>
+    }
+
+    @if (kind() === 'port') {
+    <input-text-field label="Número que quieres pasar a LOV" placeholder="3001234567" type="tel" autocomplete="tel-national"
+        [control]="form.controls.portNumber"
+        [error]="errorOf(form.controls.portNumber, 'Escribe un celular de 10 dígitos que empiece por 3')"></input-text-field>
+    <p class="hint">Primero activamos tu eSIM con un número temporal. Luego, en la página de tu eSIM, pides el NIP y solicitas la portabilidad.</p>
+    }
+
+    @if (plans(); as list) {
+    @if (list.length > 1) {
+    <fieldset class="methods">
+        <legend>Elige tu plan</legend>
+        @for (plan of list; track plan.id) {
+        <label class="method">
+            <input type="radio" formControlName="planId" [value]="plan.id">
+            <span class="method__text"><strong>{{ plan.name }}</strong> {{ plan.validity ? plan.validity + ' días' : '' }}</span>
+            <span class="plan-price">${{ plan.price.toLocaleString('es-CO') }}</span>
+        </label>
+        }
+    </fieldset>
+    } @else if (list.length === 1) {
+    <div class="plan-box">
+        <span class="material-symbols-outlined" aria-hidden="true">all_inclusive</span>
+        <span><strong>{{ list[0].name }}</strong> Viene con tu eSIM{{ list[0].validity ? ' · ' + list[0].validity + ' días' : '' }}</span>
+        <span class="plan-price">${{ list[0].price.toLocaleString('es-CO') }}</span>
+    </div>
+    } @else {
+    <p class="error" role="alert">Por ahora no hay planes disponibles para eSIM. Intenta más tarde.</p>
+    }
+    } @else if (plansFailed()) {
+    <p class="error" role="alert">No pudimos cargar los planes. Recarga la página.</p>
+    }
+
+    <h3 class="card__subtitle">Tus datos</h3>
+    <div class="fields-row">
+        <select-field label="Tipo de documento" placeholder="" [options]="documentTypes" [control]="form.controls.documentType"
+            [error]="errorOf(form.controls.documentType, '')"></select-field>
+        <input-text-field label="Número de documento" type="tel" placeholder="Sin puntos" [control]="form.controls.documentNumber"
+            [error]="errorOf(form.controls.documentNumber, 'Solo números, sin puntos')"></input-text-field>
+    </div>
+    <div class="fields-row">
+        <date-picker-field label="Fecha de expedición" [typed]="true" [control]="form.controls.documentIssueDate"
+            [error]="errorOf(form.controls.documentIssueDate, 'Escribe la fecha de expedición')"></date-picker-field>
+        <input-text-field label="Correo electrónico" type="email" autocomplete="email" [control]="form.controls.email"
+            [error]="errorOf(form.controls.email, 'Escribe un correo válido')"></input-text-field>
+    </div>
+    <p class="hint">Validamos tu documento antes de pagar. Al correo te llega el código QR para instalar tu eSIM.</p>
+
+    @if (askAddress()) {
+    <div class="fields-row">
+        <input-text-field label="Ciudad" placeholder="Cali" [control]="form.controls.city"
+            [error]="errorOf(form.controls.city, 'Escribe tu ciudad')"></input-text-field>
+        <input-text-field label="Dirección" placeholder="Calle 10 # 20-30" autocomplete="street-address" [control]="form.controls.address"
+            [error]="errorOf(form.controls.address, 'Escribe tu dirección')"></input-text-field>
+    </div>
+    }
+
+    <label class="check">
+        <input type="checkbox" formControlName="compatible">
+        <span>Mi celular es compatible con eSIM y no está bloqueado para otro operador.</span>
+    </label>
+    <details class="howto">
+        <summary>¿Cómo sé si mi celular es compatible?</summary>
+        <p><strong>iPhone</strong> (XS o más nuevo): Configuración &gt; General &gt; Información. Si aparece «eSIM digital», es compatible.</p>
+        <p><strong>Android</strong>: marca *#06#. Si aparece un código «EID», es compatible. También puedes buscar «eSIM» en Ajustes.</p>
+    </details>
+
+    <fieldset class="methods">
+        <legend>Elige cómo pagar</legend>
+        <label class="method">
+            <input type="radio" name="esim-method" [checked]="method() === PaymentMethod.WEB_CHECKOUT"
+                (change)="method.set(PaymentMethod.WEB_CHECKOUT)">
+            <span class="method__text"><strong>PSE, tarjeta o Daviplata</strong> Débito o crédito</span>
+            <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+        </label>
+        @if (nequiAvailable()) {
+        <label class="method">
+            <input type="radio" name="esim-method" [checked]="method() === PaymentMethod.NEQUI" (change)="selectNequi()">
+            <span class="method__text"><strong>Nequi</strong> Apruebas el pago en tu app</span>
+            <img src="nequi-logo.png" alt="">
+        </label>
+        }
+    </fieldset>
+    @if (method() === PaymentMethod.NEQUI) {
+    <input-text-field label="Celular de tu cuenta Nequi" placeholder="3001234567" type="tel" [control]="nequiPhone"
+        [error]="errorOf(nequiPhone, 'Escribe un celular de 10 dígitos')"></input-text-field>
+    }
+
+    @if (selectedPlan(); as plan) {
+    <dl class="total">
+        <div><dt>eSIM LOV</dt><dd>$0</dd></div>
+        <div><dt>{{ plan.name }}</dt><dd>${{ plan.price.toLocaleString('es-CO') }}</dd></div>
+        <div class="total__sum"><dt>Total a pagar</dt><dd>${{ plan.price.toLocaleString('es-CO') }}</dd></div>
+    </dl>
+    }
+
+    @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button class="cta" type="submit" [disabled]="sending() || !selectedPlan()">
+        {{ sending() ? 'Validando tus datos…' : selectedPlan() ? 'Pagar $' + selectedPlan()!.price.toLocaleString('es-CO') : 'Pagar' }}
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+    </button>
+
+    <p class="legal">
+        Tu eSIM se activa apenas se aprueba el pago. Al pagar autorizas el
+        <a href="/docs/politicas_de_tratamiento_de_datos_personales_new.pdf" target="_blank" rel="noopener">tratamiento de tus datos personales</a>.
+    </p>
+</form>
