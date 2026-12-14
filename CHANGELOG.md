@@ -1,3 +1,15 @@
+# [1.102.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.101.0...v1.102.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* eSIM page sends customers to WhatsApp only, the 018000 line is down ([a907a97](https://github.com/innovaciones-co/lov-webpage/commit/a907a9772cf257f7d38ccaa50bffd79d202b6248))
+
+
+### Features
+
+* eSIM form tells current LOV customers to switch by WhatsApp ([a427cde](https://github.com/innovaciones-co/lov-webpage/commit/a427cdef6d587b068fa2aaded4d1885d6930ccbf))
+
 # [1.101.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.100.1...v1.101.0) (2026-12-14)
 
 
