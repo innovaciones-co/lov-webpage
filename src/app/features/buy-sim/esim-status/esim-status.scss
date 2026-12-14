@@ -211,6 +211,12 @@ $body: #4a4865;
     &:focus-visible { outline: 3px solid rgba($lov-blue, 0.35); outline-offset: 3px; }
 }
 
+.cta--whatsapp {
+    background: #1FA855;
+
+    &:hover:not(:disabled) { background: #178a45; }
+}
+
 .link, .link-button {
     align-self: center;
     border: none;
