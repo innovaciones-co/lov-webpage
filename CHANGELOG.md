@@ -1,3 +1,15 @@
+# [1.100.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.2...v1.100.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* eSIMs activate with the last 6 digits of their serial too ([da9bfaa](https://github.com/innovaciones-co/lov-webpage/commit/da9bfaa9a12b7fd24508072693e9ea2dd6c4e154))
+
+
+### Features
+
+* compra de eSIM en /comprar-sim ([fc850e1](https://github.com/innovaciones-co/lov-webpage/commit/fc850e120d9c41ce84e9eab07ec60d972a759eaa))
+
 ## [1.99.2](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.1...v1.99.2) (2026-12-10)
 
 
