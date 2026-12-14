@@ -1,3 +1,10 @@
+# [1.101.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.100.1...v1.101.0) (2026-12-14)
+
+
+### Features
+
+* renewal page by number greets the owner by first name ([db67f34](https://github.com/innovaciones-co/lov-webpage/commit/db67f34a79440cfc1e02cd12e0a7e97780ff5ab2))
+
 ## [1.100.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.100.0...v1.100.1) (2026-12-14)
 
 
