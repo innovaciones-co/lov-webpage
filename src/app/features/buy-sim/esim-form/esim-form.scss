@@ -1,5 +1,28 @@
 @use '../buy-form' as *;
 
+.already {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 1rem;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba($lov-blue, 0.07);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: $body;
+
+    .material-symbols-outlined {
+        font-size: 20px;
+        color: $lov-blue;
+    }
+
+    a {
+        font-weight: 700;
+        color: $lov-blue;
+    }
+}
+
 .choice {
     display: grid;
     gap: 10px;
