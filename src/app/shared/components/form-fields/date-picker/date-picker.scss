@@ -70,6 +70,8 @@ input[type='text'] {
 
   .error {
     @include field-error;
+    // The typing hint wraps to two lines in a narrow column: let it push what follows down.
+    height: auto;
   }
 
   .hint {
