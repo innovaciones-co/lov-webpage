@@ -1,3 +1,10 @@
+## [1.100.1](https://github.com/innovaciones-co/lov-webpage/compare/v1.100.0...v1.100.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* date hint no longer overlaps the text below it ([d61ba35](https://github.com/innovaciones-co/lov-webpage/commit/d61ba3521494541587d5dd8f04de59b7bddbb25e))
+
 # [1.100.0](https://github.com/innovaciones-co/lov-webpage/compare/v1.99.2...v1.100.0) (2026-12-14)
 
 
