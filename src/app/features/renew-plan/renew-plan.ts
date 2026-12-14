@@ -24,6 +24,7 @@ interface LineRenewal {
   amount: number | null;
   expiresOn: string | null;
   payer: string | null;
+  firstName: string | null; // only the owner's first name
 }
 
 /**
@@ -98,7 +99,7 @@ export class RenewPlan {
           return;
         }
         this.renewal.set({
-          firstName: null, msisdn: line.msisdn, planName: line.planName,
+          firstName: line.firstName ?? null, msisdn: line.msisdn, planName: line.planName,
           amount: line.amount, expiresOn: line.expiresOn, payer: line.payer
         });
       } else {
