@@ -59,7 +59,7 @@
 
             @switch (v.portStatus) {
             @case ('REQUESTED') {
-            <p class="ok">Portabilidad solicitada. Tu número {{ v.portNumber }} pasa a tu eSIM LOV a partir de mañana; mientras tanto usas el {{ v.msisdn }}.</p>
+            <p class="ok">Portabilidad solicitada. Si la pediste antes de las 3:00 p.m., tu número {{ v.portNumber }} pasa a tu eSIM LOV al día siguiente; si fue después de esa hora, en dos días. Mientras tanto usas el {{ v.msisdn }}.</p>
             <a class="link" routerLink="/portabilidad" [queryParams]="{ tab: 'portability-status' }">Consultar el estado de la portabilidad</a>
             }
             @case ('NIP_REQUESTED') {
